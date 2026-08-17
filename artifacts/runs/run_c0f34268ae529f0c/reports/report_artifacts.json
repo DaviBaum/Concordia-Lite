@@ -1,0 +1,36 @@
+{
+  "artifacts": {
+    "claim_ledger": {
+      "filename": "claim_ledger.json",
+      "sha256": "cab0bc706d5e0de3ab6cb845484132b8ac1fb1279a27649ec509b2fb90c5e589",
+      "size_bytes": 926
+    },
+    "html": {
+      "filename": "investor_report.html",
+      "sha256": "8039e81f6da441afc786aa56dd4825804cb33a2d8ec1afdf220a39c4477cdcf5",
+      "size_bytes": 27002697
+    },
+    "pdf": {
+      "filename": "technical_evidence.pdf",
+      "sha256": "7cf55994581af3e5e685551944ece6d0d73f71c9a6b253efca9b67f84bc915f3",
+      "size_bytes": 72894
+    }
+  },
+  "candidate_id": null,
+  "canonical_input_sha256": "9eaa916f55f9f546a85823ce550335cb77df8c227f000dc919257d50dff33115",
+  "generated_at": "2026-08-17T02:16:10Z",
+  "publication": {
+    "commit_marker": "report_artifacts.json",
+    "method": "staged-directory-rename"
+  },
+  "renderer_config_sha256": "a2e287ea5782c8602bc540b51295613af63cd5bbdfcbbfa85cca9b0f28ca7433",
+  "renderer_source_sha256": {
+    "common.py": "b29e974ba8c097815f461ee5a0c6b0b3782283ba4e8b22f9d3b4bf880a5bf0b7",
+    "generator.py": "861cf3b8a0d9276699e4058ee1c95dcd87d0393d2c2728f6d9941fd01c6ed933",
+    "html.py": "df56c981c76fac5ce57395596a0a63b9fe81b82ff41298c95cdfe1ae282e0eb1",
+    "pdf.py": "dc6af17e23efe2222e1b856168805f38c213daf52479ace22459daaf3e81a206"
+  },
+  "report_set_sha256": "01ca4b964ccc3f01c370d4c41e02de44516c3303829d9ded2ce4afe96f86e492",
+  "run_id": "run_c0f34268ae529f0c",
+  "schema_version": "concordia-lite.report-set.v1"
+}

@@ -1,0 +1,11 @@
+Nordic BIM4LCA Timber Office - Building Permit phase
+Nordic BIM4LCA Timber Office - Building Permit phase; © 2024 Nordic Innovation; publisher Nordic Innovation; licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Source boundary: CC-BY-SA-4.0 BIM4LCA source and derived adaptations
+License: CC-BY-SA-4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Copyright: © 2024 Nordic Innovation
+Access date: 2026-08-16
+Modifications and limitations:
+- Exact permit-phase source members were selectively extracted.
+- The normalized analytical baseline and semantic sidecars are derived adaptations.
+- The packaged GLB is a budget-truncated visualization only and is not engineering geometry coverage.
+- Service-spine parameters not observed in BIM4LCA are explicitly unqualified analytical proxy assumptions.

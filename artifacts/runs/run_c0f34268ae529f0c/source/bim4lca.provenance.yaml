@@ -1,0 +1,109 @@
+schema_version: 1.0.0
+title: Nordic BIM4LCA Timber Office - Building Permit phase
+publisher: Nordic Innovation
+copyright_notice: "\u00a9 2024 Nordic Innovation"
+project_organizations:
+  - Nordic Sustainable Construction
+  - Nordic Innovation
+  - Huvila Oy
+  - Gravicon
+  - Granlund
+  - VTT
+model_authors_from_official_appendix:
+  architectural_ifc_and_site:
+    - Joona Lukka
+    - Elli Wendelin
+    - Pekka Tuominen
+  structural_ifc:
+    - Minna Salonsaari
+  hvac_and_electrical_ifc:
+    - "Johanna H\u00e4rk\u00f6nen"
+    - "Sofia \u00d6hman"
+    - Marko Mielty
+    - "Markus J\u00e4rvenp\u00e4\u00e4"
+original_urls:
+  landing_page: https://www.nordicsustainableconstruction.com/knowledge/2024/august/bim4lca-files
+  report_chapter: https://pub.norden.org/us2024-439/8-bim-models-supporting-the-bim-based-building-lca.html
+  official_appendix: https://pub.norden.org/us2024-439/appendix.html
+  architecture_archive: https://www.nordicsustainableconstruction.com/Media/638593249820446520/ARCH.zip
+  structural_archive: https://www.nordicsustainableconstruction.com/Media/638615141390369983/STRUCTURAL.zip
+  hvac_archive: https://www.nordicsustainableconstruction.com/Media/638596535832776143/HVAC.zip
+resolved_urls:
+  architecture_archive: https://www.nordicsustainableconstruction.com/Media/638593249820446520/ARCH.zip
+  structural_archive: https://www.nordicsustainableconstruction.com/Media/638615141390369983/STRUCTURAL.zip
+  hvac_archive: https://www.nordicsustainableconstruction.com/Media/638596535832776143/HVAC.zip
+access_date: 2026-08-16
+license:
+  identifier: CC-BY-SA-4.0
+  name: Creative Commons Attribution-ShareAlike 4.0 International
+  canonical_url: https://creativecommons.org/licenses/by-sa/4.0/
+  legal_code: https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt
+  attribution_required: true
+  share_alike_for_distributed_adaptations: true
+  no_additional_restrictions: true
+official_attribution: >-
+  BIM4LCA BIM Files, copyright 2024 Nordic Innovation, an organization under
+  the Nordic Council of Ministers, licensed under CC BY-SA 4.0.
+modifications:
+  - Exact permit-phase timber-office IFCs and interpretation documents were selectively extracted.
+  - Archive members were not modified.
+  - Normalized baselines, semantic sidecars, and GLB views are marked as derived adaptations.
+import_software_versions:
+  concordia_source_contract: 1.0.0
+  ifcopenshell: 0.8.5
+  python: "3.12"
+provenance_files:
+  archive_manifest: data/provenance/archive_manifest.json
+  extracted_file_manifest: data/provenance/extracted_file_manifest.json
+provenance_file_hashes:
+  - path: data/provenance/archive_manifest.json
+    byte_size: 4611
+    sha256: 3bd6f1d781656bfb1ff455b3c06576bc29697110c466505bef5e3c0534ce06f7
+  - path: data/provenance/extracted_file_manifest.json
+    byte_size: 20306
+    sha256: 29065e8eae300b6659aa8f83bdb8e8a9a74228cf09d86cc3d828876fbbfd2ce3
+source_hash_note: >-
+  The official landing page does not publish SHA-256 values. Expected hashes
+  are pinned by the experiment contract and independently compared with every
+  observed download; both expected and observed values are retained.
+derived_artifact_hashes:
+  - role: normalized_analysis_baseline
+    path: data/derived/bim4lca/baseline/normalized_baseline.json
+    byte_size: 339406
+    sha256: 1240bcc310d09ae28088a0d00799e702566087bf78cb37497e5eeb8344b1a4c9
+    state_sha256: 3c3e75fb67963cf47e5fab4ae3785779996028a5bf9239f801cea408e70f9b02
+  - role: visualization_geometry
+    path: data/derived/bim4lca/baseline/baseline_geometry.glb
+    byte_size: 11354200
+    sha256: aaacd4b8a0a256a2ba5536a6f8610902dea5c28714793ece6e76f94fb0f6ed58
+    capability: visualized_only
+  - role: geometry_semantic_sidecar
+    path: data/derived/bim4lca/baseline/baseline_geometry.semantic.json
+    byte_size: 780290
+    sha256: 199c87608b7c4e45a776ff961a71f77b0ce196ffc84fb4e7f673f36f8e37fd04
+  - role: baseline_semantic_sidecar
+    path: data/derived/bim4lca/baseline/baseline_semantics.json
+    byte_size: 71517
+    sha256: 1c9a692e833d8a66ffd97e3c68cc58d5f87e5d9e9a0c32f0cefd442e626e1e22
+  - role: baseline_source_audit_json
+    path: data/derived/bim4lca/baseline/audit/baseline_audit.json
+    byte_size: 8088930
+    sha256: 2eefbbe57d9929e9f03651b85706b73c045cf643b27aab1207b9b0e614ab0692
+  - role: baseline_source_audit_html
+    path: data/derived/bim4lca/baseline/audit/baseline_audit.html
+    byte_size: 2884
+    sha256: bc8c8a87a6118d13b49f2cd430ef8af5b93c2d9af7faf9cd51e6d4d6c3005d00
+  - role: executable_service_spine_proxy_parameters
+    path: data/derived/bim4lca/baseline/service_spine_parameters.json
+    byte_size: 20092
+    sha256: 3d520b2534c2399196ffea09414d9917cbd5471d3de162da344f8e20c2c77bcf
+    optimization_qualification: unqualified
+  - role: service_spine_source_evidence
+    path: data/derived/bim4lca/baseline/service_spine_source_evidence.json
+    byte_size: 271709
+    sha256: 06d4e27abda893b9549e072e492c66df2db81532afb3d7868da474f79b4a0c15
+limitations:
+  - The source design was not intended to be constructed.
+  - The plans were not thoroughly technically examined.
+  - Structural solutions were not calculated or dimensioned in full detail.
+  - The source supplies no calibrated energy model or contractor-verified cost estimate.
