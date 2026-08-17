@@ -1,0 +1,31 @@
+version: 1
+scope: Modeled A1-A3 embodied-carbon proxy
+headline_supported: false
+preferred_future_source: https://www.co2data.fi/
+coverage_policy: No publisher record has been imported; prototype factors are excluded from verified headline carbon.
+factors:
+  galvanized_steel_kg:
+    unit: kgCO2e/kg
+    low: 1.7
+    median: 2.3
+    high: 3.2
+    source: prototype_parameter
+    supported: false
+    confidence: unsupported
+  copper_kg:
+    unit: kgCO2e/kg
+    low: 2.2
+    median: 3.6
+    high: 5.5
+    source: prototype_parameter
+    supported: false
+    confidence: unsupported
+  glulam_kg:
+    unit: kgCO2e/kg
+    low: 0.08
+    median: 0.15
+    high: 0.30
+    biogenic_storage_included: false
+    source: prototype_parameter
+    supported: false
+    confidence: unsupported

@@ -1,0 +1,20 @@
+version: 1.1.0
+runtime_authority: src/concordia/causal/attribution.py
+formula: "max(0,(impact_weight*normalized_impact + breadth_weight*cross_domain_breadth + interaction_weight*interaction_strength + evidence_weight*evidence_grade + visual_weight*visual_comprehensibility - uncertainty_penalty*normalized_uncertainty)/positive_weight_sum)"
+benefit_normalization: larger_absolute_endpoint
+interaction_method: not_modeled
+qualification:
+  verified_required: true
+  minimum_modeled_domains: 3
+  benefit_must_exceed_uncertainty: true
+  reproducible_counterfactual_required: true
+  visible_manifestation_required: true
+weights:
+  normalized_impact: 0.40
+  cross_domain_breadth: 0.25
+  interaction_strength: 0.0
+  evidence_grade: 0.20
+  visual_comprehensibility: 0.15
+  uncertainty_penalty: 0.20
+uncertainty_penalty_semantics: subtracted
+fallback_message: No qualifying verified cross-domain discovery was found in this run.

@@ -1,0 +1,21 @@
+# Limitations
+
+The source is a **professionally authored multidisciplinary research design**. It was not intended to be constructed; its plans were not thoroughly technically examined; its structure was not fully calculated or dimensioned; some product information is external to IFC; Finnish classifications supplement IFC4; native authoring libraries may be unavailable; and there is no calibrated energy model, contractor-verified estimate, validated schedule, or verified code-compliance record. The frozen observation does not prove that inferred route bands or stacks are eligible shaft cells. Source-linked optimization is therefore an `unqualified` analytical proxy and cannot release a finalist until architectural intent is reviewed.
+
+Concordia-Lite adds a deterministic conceptual analysis layer. It does not turn the source into a constructed, stamped, permit-ready, or fully engineered building. Its route and physics models cover only the declared service-spine scope. IFC connectivity in hydronic and electrical systems may be inferred with explicit confidence. Sprinklers are obstacles/check geometry only. Whole-building EUI is not modeled.
+
+The packaged source GLB is a deterministic, budget-truncated visualization (not analysis geometry or complete product coverage), and no before/after candidate GLB compiler is implemented. Placement-bound overlap and storey-Z reconciliation are screening evidence, not full geometry or georeference proof. Source system connectivity, hydronic/plumbing demand, and eligible service routes remain unqualified.
+
+Cost and carbon factors currently have 0% supported coverage. Their calculated values are search proxies only and are excluded from verified headline claims. Distribution energy includes fan, pump, and feeder-loss components only; whole-building EUI and measured calibration are not modeled. Sprinkler hydraulics, detailed structural connections/fire/vibration, final circuits/protection, schedule, and permit/code compliance remain outside scope.
+
+The optimizer currently uses CP-SAT enumeration followed by deterministic seeded subsampling and F1 evaluation. It has no F2 solver, continuous refinement, surrogate, motif lifting, shadow prices, asynchronous archive, or incremental dependency-cache implementation. Unsupported ablations are reported as unavailable; the restricted sequential comparator is not a true staged sequential workflow. No coupled-versus-sequential causal improvement claim is supported.
+
+Release verification reloads frozen JSON in a separate process and uses an independently coded route/network reconstruction and balance checks, but it remains a duplicate analytical implementation rather than external high-fidelity F3 software. Critical unknowns still block release.
+
+Events are retained in memory/checkpoints during computation and written once at successful bundle completion. The current “live” API is a process-local background bounded recomputation with polling and post-completion replay, not durable live event streaming. Standalone `demo_bundle.json` uploads are schema-validated but cannot independently prove the outer manifest/inventory seal. Reports, screenshots, and logs are post-run derived namespaces rather than members of the immutable computational inventory. Report sets have their own validated index; screenshots and logs do not, and the API refuses direct download of those unindexed files.
+
+The successful-run ledger does not yet persist `transformation_failed`, `fidelity_evaluation_failed`, or `run_aborted` records into a sealed aborted-run bundle. A crash may leave only an unsealed checkpoint/staging trace; catalogs fail closed and do not present it as completed evidence.
+
+SHA-256 inventories provide local tamper evidence, not publisher or project authenticity: they are not digitally signed or anchored in an external transparency service. Repeated API reads cache successful core validation under the completed-directory immutability policy while rehashing the requested artifact; full archive creation forces a complete inventory validation.
+
+Search results are the best found under the recorded contract, budget, code, source snapshot, seed, and fidelity. They are not claims of global optimality.

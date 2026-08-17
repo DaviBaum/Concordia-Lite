@@ -1,0 +1,10 @@
+.git
+.venv
+node_modules
+frontend/node_modules
+data/raw
+data/derived
+artifacts/runs
+artifacts/cache
+reports
+__pycache__

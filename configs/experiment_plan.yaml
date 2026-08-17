@@ -1,0 +1,52 @@
+version: 1
+frozen_date: 2026-08-16
+purpose: Final measured Concordia-Lite vertical-slice execution
+synthetic_exhaustive_oracle:
+  profile: benchmark
+  seed: 20260816
+  expected_contract:
+    minimum_hypervolume_recovery: 0.95
+    report_oracle_counts_separately_from_explicit_proposals: true
+source_smoke:
+  profile: smoke
+  seed: 20260816
+  parameters: data/derived/bim4lca/baseline/service_spine_parameters.json
+  expected_contract:
+    minimum_explicit_proposals: 500
+    source_qualification: unqualified
+    no_verified_finalist_is_valid: true
+source_showcase:
+  profile: showcase
+  seed: 20260816
+  parameters: data/derived/bim4lca/baseline/service_spine_parameters.json
+  interpretation:
+    - Evaluate the complete available bounded topology domain when it is smaller than the nominal 25000-proposal profile target.
+    - Report actual coverage and do not relabel implicit pruning or unavailable choices as proposals.
+    - Source qualification remains unqualified; zero released finalists is a valid result.
+source_method_comparison:
+  profile: smoke
+  seeds: [20260812, 20260813, 20260814, 20260815, 20260816]
+  mechanisms:
+    - coupled
+    - fixed_topology
+    - structural_only
+    - mep_only
+    - restricted_sequential_proxy
+    - no_semantic_repair
+  interpretation:
+    restricted_sequential_proxy: Not a true staged sequential workflow; no coupling-uplift claim.
+    unavailable_mechanisms: No result is fabricated for unimplemented F2, motif-cache, shadow-price, or no-feedback mechanisms.
+synthetic_seed_sweep:
+  profile: ci
+  seeds: [20260807, 20260808, 20260809, 20260810, 20260811, 20260812, 20260813, 20260814, 20260815, 20260816]
+  mechanisms: [coupled]
+descriptive_bootstrap:
+  confidence: 0.95
+  replicates: 10000
+  seed: 20260816
+  note: Descriptive intervals only; they do not repair missing mechanisms or establish causality.
+live_challenge:
+  challenge: lock_original_shaft
+  seed: 20260816
+  cache: disconnected
+  delivery: background polling followed by sealed post-completion replay

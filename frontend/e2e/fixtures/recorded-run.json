@@ -1,0 +1,171 @@
+{
+  "manifest": {
+    "run_id": "test-run-20260816",
+    "state": "completed",
+    "mechanism": "coupled",
+    "presentation_mode": "recorded",
+    "created_at": "2026-08-16T12:00:00Z",
+    "completed_at": "2026-08-16T12:20:00Z",
+    "code_commit": "0123456789abcdef",
+    "source_hash": "source-test-hash",
+    "dirty": false,
+    "recorded_wall_time_s": 1200.0,
+    "replay_speed": 12.0,
+    "hero_discovery_rule": "1.1.0",
+    "hero_selection_rule": { "version": "1.1.0", "formula": "max(0,(impact_weight*normalized_impact + breadth_weight*cross_domain_breadth + interaction_weight*interaction_strength + evidence_weight*evidence_grade + visual_weight*visual_comprehensibility - uncertainty_penalty*normalized_uncertainty)/positive_weight_sum)", "benefit_normalization": "larger_absolute_endpoint", "interaction_method": "not_modeled", "minimum_domains": 3, "impact_weight": 0.4, "breadth_weight": 0.25, "interaction_weight": 0.0, "evidence_weight": 0.2, "visual_weight": 0.15, "uncertainty_penalty": 0.2 },
+    "actual_counts": {
+      "explicit_proposals": 1,
+      "fidelity_1_evaluations": 1,
+      "feasible_candidates": 2,
+      "engineering_feasible_candidates": 2,
+      "infeasible_candidates": 0,
+      "engineering_infeasible_candidates": 0,
+      "verification_attempts": 2,
+      "release_pass_candidates": 2,
+      "release_fail_candidates": 0,
+      "release_unknown_candidates": 0,
+      "release_not_modeled_candidates": 0,
+      "release_not_evaluated_candidates": 0,
+      "verified_finalists": 1,
+      "pareto_candidates": 1,
+      "repaired_candidates": 0
+    }
+  },
+  "source": {
+    "building_name": "Nordic Test Office",
+    "attribution": "Synthetic UI test fixture - never investor evidence",
+    "status": "Test fixture",
+    "source_kind": "synthetic_validation_fixture",
+    "source_hash": "source-test-hash",
+    "optimization_qualification": "qualified",
+    "license": { "spdx": "Apache-2.0", "name": "Apache License 2.0", "url": "https://www.apache.org/licenses/LICENSE-2.0" },
+    "source_urls": {},
+    "modifications": [],
+    "limitations": ["Synthetic geometry for automated UI testing only."],
+    "protected_architecture": ["Exterior envelope", "Principal circulation"],
+    "modeled_disciplines": ["Structure", "Ventilation"],
+    "unmodeled_disciplines": ["Whole-building energy"]
+  },
+  "layers": [
+    { "id": "architecture", "label": "Architecture", "capability": "checked", "color": "#d7dde0" },
+    { "id": "structure", "label": "Structure", "capability": "optimized", "color": "#f0b65b" },
+    { "id": "ventilation", "label": "Ventilation", "capability": "optimized", "color": "#65b6ff" },
+    { "id": "sprinklers", "label": "Sprinklers", "capability": "visualized_only", "color": "#e26c7d" },
+    { "id": "energy", "label": "Whole-building energy", "capability": "not_modeled", "color": "#667177" }
+  ],
+  "baseline_candidate_id": "candidate-baseline",
+  "selected_candidate_id": "candidate-verified",
+  "pareto_candidate_ids": ["candidate-verified"],
+  "candidates": [
+    {
+      "candidate_id": "candidate-baseline",
+      "design_hash": "design-hash-baseline",
+      "engineering_feasible": true,
+      "pareto_member": false,
+      "status": "feasible",
+      "fidelity": "F1",
+      "topology_family": "source",
+      "verification_status": "pass",
+      "verification_artifact_hash": "verifier-hash-baseline",
+      "transformations": [],
+      "constraints": [],
+      "failure_reasons": [],
+      "metrics": {
+        "modeled_cost": { "label": "Modeled scope installed cost", "value": 1000000.0, "unit": "EUR", "uncertainty": { "p10": { "value": 950000.0, "unit": "EUR" }, "p50": { "value": 1000000.0, "unit": "EUR" }, "p90": { "value": 1050000.0, "unit": "EUR" } }, "fidelity": "F1", "evidence_id": "ev-cost-base", "model_scope": "UI test fixture" },
+        "embodied_carbon": { "label": "Modeled embodied carbon", "value": 800000.0, "unit": "kgCO2e", "uncertainty": { "p10": { "value": 760000.0, "unit": "kgCO2e" }, "p50": { "value": 800000.0, "unit": "kgCO2e" }, "p90": { "value": 840000.0, "unit": "kgCO2e" } }, "fidelity": "F1", "evidence_id": "ev-carbon-base", "model_scope": "UI test fixture" }
+      },
+      "geometry": {
+        "view_box": [0, 0, 1000, 600],
+        "floors": ["L01", "L02"],
+        "shell": [[120, 90], [880, 90], [880, 520], [120, 520], [120, 90]],
+        "elements": [
+          { "element_id": "duct-01", "stable_id": "duct-stable-01", "source_ifc_guid": "IFC-GUID-01", "label": "Main supply duct", "layer_id": "ventilation", "floor": "L01", "before": [[180, 270], [500, 270], [780, 210]], "after": [[180, 270], [500, 270], [780, 210]], "connected_systems": ["AHU-1"], "quantities": ["42 m"], "affected_constraints": ["duct velocity"], "analyses": ["pressure"], "evidence_ids": ["ev-cost-base"], "congestion": 0.72 }
+        ]
+      }
+    },
+    {
+      "candidate_id": "candidate-verified",
+      "design_hash": "design-hash-final",
+      "engineering_feasible": true,
+      "pareto_member": true,
+      "status": "verified_finalist",
+      "fidelity": "F3",
+      "topology_family": "shared-rack",
+      "verification_status": "pass",
+      "verification_artifact_hash": "verifier-hash-final",
+      "parent_id": "candidate-baseline",
+      "transformations": ["shaft_move", "route_reassignment"],
+      "constraints": [],
+      "failure_reasons": [],
+      "metrics": {
+        "modeled_cost": { "label": "Modeled scope installed cost", "value": 930000.0, "unit": "EUR", "uncertainty": { "p10": { "value": 900000.0, "unit": "EUR" }, "p50": { "value": 930000.0, "unit": "EUR" }, "p90": { "value": 970000.0, "unit": "EUR" } }, "fidelity": "F3", "evidence_id": "ev-cost-final", "model_scope": "UI test fixture" },
+        "embodied_carbon": { "label": "Modeled embodied carbon", "value": 760000.0, "unit": "kgCO2e", "uncertainty": { "p10": { "value": 725000.0, "unit": "kgCO2e" }, "p50": { "value": 760000.0, "unit": "kgCO2e" }, "p90": { "value": 795000.0, "unit": "kgCO2e" } }, "fidelity": "F3", "evidence_id": "ev-carbon-final", "model_scope": "UI test fixture" }
+      },
+      "geometry": {
+        "view_box": [0, 0, 1000, 600],
+        "floors": ["L01", "L02"],
+        "shell": [[120, 90], [880, 90], [880, 520], [120, 520], [120, 90]],
+        "elements": [
+          { "element_id": "duct-01", "stable_id": "duct-stable-01", "source_ifc_guid": "IFC-GUID-01", "label": "Main supply duct", "layer_id": "ventilation", "floor": "L01", "before": [[180, 270], [500, 270], [780, 210]], "after": [[180, 270], [470, 220], [780, 210]], "why_changed": "Shared service rack proposal", "lineage": ["shaft_move", "route_reassignment"], "connected_systems": ["AHU-1"], "quantities": ["38 m"], "cost_carbon_contribution": ["stored in claim CL-001"], "affected_constraints": ["duct velocity", "clearance"], "analyses": ["pressure", "collision"], "evidence_ids": ["ev-cost-final"], "congestion": 0.41, "clearance": 0.77, "shadow_price": 0.33 }
+        ]
+      }
+    }
+  ],
+  "events": [
+    { "event_id": "event:61de61c15c6da2f6b5b69c69397063881f6b4c7b54bda26c3a9d697dbc6922d7", "sequence": 0, "type": "run_initialized", "timestamp": "2026-08-16T12:00:00Z", "payload": {} },
+    { "event_id": "event:9b80a2cdd384e0999606eaa5ea783f352f3f39b73820d16d8066ad10c0c116fd", "sequence": 1, "type": "candidate_proposed", "timestamp": "2026-08-16T12:02:00Z", "candidate_id": "candidate-verified", "payload": {} },
+    { "event_id": "event:12ab0676d67840f48a5b4833e2ffbd7c6b13100a08ec14d08ac12aa856d05e98", "sequence": 2, "type": "fidelity_evaluation_completed", "timestamp": "2026-08-16T12:10:00Z", "candidate_id": "candidate-verified", "payload": {} },
+    { "event_id": "event:cb3b74286e4e581dbfed79deaf6aa84e1265f69ab46e6da06b6679ee01eba63b", "sequence": 3, "type": "verification_passed", "timestamp": "2026-08-16T12:19:00Z", "candidate_id": "candidate-verified", "payload": {} },
+    { "event_id": "event:550468264d2bb73293efd89119303c13333be572acc022c60269e29afede152a", "sequence": 4, "type": "run_completed", "timestamp": "2026-08-16T12:20:00Z", "payload": {} }
+  ],
+  "failures": [],
+  "counterfactual_effects": [
+    { "effect_id": "counterfactual:fixture-effect", "transformation_group": "shaft_move+route_reassignment", "compared_candidate_id": "candidate-verified", "counterfactual_design_hash": "counterfactual-design-hash", "counterfactual_evaluation_hash": "counterfactual-evaluation-hash", "counterfactual_feasible": true, "reproducible": true, "affected_domains": ["ventilation", "cost"], "metric_deltas": { "modeled_cost": { "value": -70000.0, "unit": "EUR" } }, "benefit_values": { "modeled_cost": 0.07 }, "benefit_value_semantics": "dimensionless_relative_endpoint_change", "tradeoffs": ["Route family changed"], "evidence_hash": "counterfactual:fixture-effect" }
+  ],
+  "causal_chains": [
+    { "discovery_id": "discovery:9d42c74fc2965a038f675e8c5aea720dc6d85fb38dbfcfc516f14473f524f8e9", "candidate_id": "candidate-verified", "qualifies": false, "score": 0.0, "rule_hash": "hero-rule:835f5cefd68fafb211ff4fa4e81d1cfbf82b65e22f5064e0daa6bc9e2376c8e0", "rule_config": { "version": "1.1.0", "formula": "max(0,(impact_weight*normalized_impact + breadth_weight*cross_domain_breadth + interaction_weight*interaction_strength + evidence_weight*evidence_grade + visual_weight*visual_comprehensibility - uncertainty_penalty*normalized_uncertainty)/positive_weight_sum)", "benefit_normalization": "larger_absolute_endpoint", "interaction_method": "not_modeled", "minimum_domains": 3, "impact_weight": 0.4, "breadth_weight": 0.25, "interaction_weight": 0.0, "evidence_weight": 0.2, "visual_weight": 0.15, "uncertainty_penalty": 0.2 }, "counterfactual_effect_id": null, "candidate_geometry_artifact_hash": null, "message": "No qualifying verified cross-domain discovery was found in this run.", "score_components": {}, "nodes": [], "edges": [] }
+  ],
+  "evidence": [
+    { "evidence_id": "ev-cost-base", "candidate_id": "candidate-baseline", "metric_key": "modeled_cost", "formula": "Stored quantity × stored unit cost", "input_values": { "stored_total": 1000000 }, "unit": "EUR", "source": "Test fixture", "assumptions": ["Test only"], "validity_domain": "UI test", "fidelity": "F1", "evaluator": "test-cost", "solver_version": "1.0", "residuals": {}, "uncertainty": "±50000 EUR", "artifact_hash": "hash-cost-base", "status": "unknown" },
+    { "evidence_id": "ev-carbon-base", "candidate_id": "candidate-baseline", "metric_key": "embodied_carbon", "formula": "Stored quantity × stored factor", "input_values": { "stored_total": 800000 }, "unit": "kgCO2e", "source": "Test fixture", "assumptions": ["Test only"], "validity_domain": "UI test", "fidelity": "F1", "evaluator": "test-carbon", "solver_version": "1.0", "residuals": {}, "uncertainty": "±40000 kgCO2e", "artifact_hash": "hash-carbon-base", "status": "unknown" },
+    { "evidence_id": "ev-cost-final", "claim_id": "CL-001", "candidate_id": "candidate-verified", "metric_key": "modeled_cost", "formula": "Stored quantity × stored unit cost", "input_values": { "stored_total": 930000 }, "unit": "EUR", "source": "Test fixture", "assumptions": ["Test only"], "validity_domain": "UI test", "fidelity": "F3", "evaluator": "test-cost", "solver_version": "1.0", "residuals": { "reconciliation": 0 }, "uncertainty": "900000-970000 EUR", "artifact_hash": "hash-cost-final", "status": "pass" },
+    { "evidence_id": "ev-carbon-final", "candidate_id": "candidate-verified", "metric_key": "embodied_carbon", "formula": "Stored quantity × stored factor", "input_values": { "stored_total": 760000 }, "unit": "kgCO2e", "source": "Test fixture", "assumptions": ["Test only"], "validity_domain": "UI test", "fidelity": "F3", "evaluator": "test-carbon", "solver_version": "1.0", "residuals": {}, "uncertainty": "±35000 kgCO2e", "artifact_hash": "hash-carbon-final", "status": "pass" }
+  ],
+  "verification_reports": [
+    { "candidate_id": "candidate-baseline", "status": "pass", "artifact_hash": "verifier-hash-baseline", "path": "candidates/candidate-baseline/verification.json" },
+    { "candidate_id": "candidate-verified", "status": "pass", "artifact_hash": "verifier-hash-final", "path": "candidates/candidate-verified/verification.json" }
+  ],
+  "claims": [
+    { "claim_id": "CL-001", "statement": "Modeled-scope installed cost changed in the UI fixture.", "baseline_candidate": "candidate-baseline", "comparison_candidate": "candidate-verified", "metric": "modeled_cost", "absolute_value": -70000, "relative_value": -0.07, "unit": "EUR", "uncertainty": { "p10": { "value": 900000, "unit": "EUR" }, "p50": { "value": 930000, "unit": "EUR" }, "p90": { "value": 970000, "unit": "EUR" } }, "model_scope": "UI test fixture", "fidelity": "F3", "evaluator": "test-cost", "source_inputs": ["source-test-hash", "design-hash-baseline", "design-hash-final"], "artifacts": ["ev-cost-base", "ev-cost-final", "verifier-hash-baseline", "verifier-hash-final"], "verification_status": "pass", "limitations": ["Synthetic UI test only"], "report_locations": ["test report"], "ui_locations": ["metric strip"] }
+  ],
+  "adversarial_scenarios": {},
+  "benchmark_validation": null,
+  "reproduction": {
+    "verify_selected": "uv run concordia verify --run test-run-20260816 --candidate candidate-verified",
+    "generate_reports": "uv run concordia report --run test-run-20260816",
+    "serve_demo": "uv run concordia demo --run test-run-20260816",
+    "rerun_campaign": "uv run concordia benchmark --profile ci --seed 20260816",
+    "frozen_identity": {
+      "code_commit": "fixture",
+      "configuration_hash": "fixture-configuration-hash",
+      "source_hash": "source-test-hash"
+    }
+  },
+  "causal_payload_hash": "causal-payload:47449e3e44e5c9b537904ca8142301dfb5ffefb567e464e1e1dddbc39ffb79d0",
+  "portable_section_hashes": {
+    "manifest": "portable-section:8967f66eed897fa6474b326a160630290e974aeadf0e21fc25e822f42819ae1a",
+    "source": "portable-section:48529135f095eb400f1627f4b2df8fd943e4c7089bf56a83bb7d01b1e7ee76f0",
+    "layers": "portable-section:7242ad1ccaab44f5d225cc2c1834ee7075833da05b8227c255f82bed24fd1de0",
+    "candidates": "portable-section:677307a0ef2a4c4aecbf4dd5b679d6d033abccb6172752c5463fd64c4b35156d",
+    "events": "portable-section:a293af44c9e5e6582c242faaa94225cd4ffb75753ae82996e7b7836eaff3c505",
+    "failures": "portable-section:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "counterfactual_effects": "portable-section:552512f93484ef06edb0947f2c38b366f55bf6fb6a01b5a353047aea2201bb6a",
+    "causal_chains": "portable-section:772e23b5fb06efc7d3a848109c9aced56aed2fe6a1a05388a33b9a6710b4651d",
+    "evidence": "portable-section:7d1ddb985d2f08e4f69242c2913e79a7ddc9c7c21aaaec843873d03ec178a36f",
+    "claims": "portable-section:7cc304c6a31f027465d7451d6c71d770b99dc4bed373765473faf6a7835c63e5",
+    "verification_reports": "portable-section:5028e3dc771de53a290946bdb4d9eba9ae2df0c9974b00dbd7bee97d5933fbe4",
+    "adversarial_scenarios": "portable-section:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "benchmark_validation": "portable-section:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "reproduction": "portable-section:0ebcbfc4bc0e27a122e38138be090d224d017a55631f7ec87e00a4acfe8c1d43"
+  }
+}

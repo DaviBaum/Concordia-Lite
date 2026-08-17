@@ -1,0 +1,11 @@
+version: 1
+network: conceptual_radial
+line_voltage_v: 400
+phases: 3
+power_factor: 0.9
+efficiency: 0.97
+diversity_factor: 0.72
+maximum_voltage_drop_fraction: 0.03
+maximum_tray_fill_fraction: 0.40
+operating_hours_per_year: 3120
+all_reconstructed_edges_are_inferred: true

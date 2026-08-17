@@ -1,0 +1,40 @@
+version: 1
+currency: EUR
+geography: Finland
+price_date: 2026-08-16
+headline_supported: false
+coverage_policy: Unsupported prototype parameters are excluded from verified headline cost.
+factors:
+  duct_kg:
+    unit: kg
+    low: 5.0
+    median: 6.5
+    high: 9.0
+    source: owner_parameter
+    source_url: null
+    source_license: not_applicable
+    confidence: unsupported
+    supported: false
+    exclusions: [contractor_margin, project_specific_labor, escalation]
+  pipe_m:
+    unit: m
+    low: 18.0
+    median: 26.0
+    high: 40.0
+    source: owner_parameter
+    source_url: null
+    source_license: not_applicable
+    confidence: unsupported
+    supported: false
+    exclusions: [contractor_margin, project_specific_labor, escalation]
+  tray_m:
+    unit: m
+    low: 12.0
+    median: 18.0
+    high: 29.0
+    source: owner_parameter
+    source_url: null
+    source_license: not_applicable
+    confidence: unsupported
+    supported: false
+    exclusions: [contractor_margin, project_specific_labor, escalation]

@@ -1,0 +1,14 @@
+Concordia-Lite
+Copyright 2026 Concordia-Lite contributors
+
+The source code is licensed under Apache License 2.0.
+
+The Nordic BIM4LCA source models are © 2024 Nordic Innovation, an
+organisation under the Nordic Council of Ministers, licensed CC BY-SA 4.0.
+Design contributors identified by the publisher include Huvila Oy,
+Gravicon, Granlund, and VTT. Source files are fetched from the publisher and
+are not part of the Apache-licensed source-code work.
+
+IfcOpenShell is LGPL-3.0-or-later. OR-Tools code is Apache-2.0. Other locked
+dependencies retain their upstream licenses; their inclusion does not change
+the license of the BIM4LCA data or of Concordia-Lite source code.

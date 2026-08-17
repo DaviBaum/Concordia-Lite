@@ -1,0 +1,17 @@
+version: 1
+runtime_authority: src/concordia/optimization/pareto.py
+robust_statistic: p50
+epsilon:
+  implementation_scalar_tolerance: 1.0e-12
+preference_factors:
+  modeled_cost: 1.0
+  modeled_carbon_a1_a3: 1.0
+  annual_distribution_energy: 1.0
+  usable_area: 1.0
+  unique_assembly_families: 1.0
+selection:
+  method: pbi_reference_direction_v1
+  perpendicular_penalty: 5.0
+  tie_breakers: [verification_status_pass_first, candidate_id_asc]
+unsupported_factor_policy: Cost/carbon are search proxies but excluded from headline claims at 0% supported coverage.
+hypervolume_reference_normalized: [1.1, 1.1, 1.1, 1.1, 1.1]

@@ -1,0 +1,15 @@
+version: 1
+scope: conceptual_gravity_and_serviceability_screen
+elastic_modulus_pa: 1.1e10
+density_kg_m3: 470
+imposed_load_pa: 3000
+deflection_limit_ratio: 300
+utilization_limit: 1.0
+equilibrium_tolerance: 1.0e-8
+explicit_exclusions:
+  - Eurocode certification
+  - connection design
+  - fire engineering
+  - robustness
+  - vibration
+  - detailed stability

@@ -1,0 +1,20 @@
+version: 1
+fail_closed: true
+critical_obligations:
+  - canonical_hash
+  - stable_identity
+  - architectural_intent
+  - route_continuity
+  - finite_geometry
+  - airflow_conservation
+  - quantity_reconciliation
+  - evidence_completeness
+tolerances:
+  hash_match: exact
+  relative_metric: 1.0e-9
+  absolute_metric: 1.0e-9
+  conservation: 1.0e-6
+  geometry: 1.0e-9
+verification_class: isolated_duplicate_recomputation
+fidelity3_supported: false
+adversarial_scenarios: profile_dependent_4_16_or_100

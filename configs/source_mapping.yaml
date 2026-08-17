@@ -1,0 +1,11 @@
+version: 1
+phase: BuildingPermit
+disciplines:
+  architecture: ARK_NordicLCA_Office_Timber_BuildingPermit_Revit.ifc
+  site: ARK_NordicLCA_Office_Terrain_Timber_BuildingPermit_Revit.ifc
+  structure: STRUC_NordicLCA_Office_Timber_BuildingPermit.ifc
+  hvac: HVAC_NordicLCA_Office_Timber_BuildingPermit.ifc
+  electrical: ELE_NordicLCA_Office_Timber_BuildingPermit.ifc
+relationships:
+  source_containment: preserve
+  inferred_relationships: separate_with_rule_confidence_and_evidence

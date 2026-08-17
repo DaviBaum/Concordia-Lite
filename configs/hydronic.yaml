@@ -1,0 +1,9 @@
+version: 1
+qualification_required: true
+water_density_kg_m3: 998.2
+dynamic_viscosity_pa_s: 0.001002
+roughness_m: 0.000045
+pump_efficiency: 0.72
+operating_hours_per_year: 2500
+maximum_velocity_m_s: 2.0
+conservation_tolerance: 1.0e-6

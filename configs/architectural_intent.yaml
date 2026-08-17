@@ -1,0 +1,27 @@
+version: 1
+source_phase: BuildingPermit
+hard_locks:
+  - site_and_terrain
+  - exterior_massing
+  - envelope_geometry
+  - facade_openings
+  - floor_elevations
+  - principal_roof
+  - major_entrances
+  - stairs
+  - elevators
+  - life_safety_cores
+  - public_restaurant
+  - protected_circulation
+  - roof_terrace_and_sauna
+  - designated_accessible_routes
+tolerances:
+  envelope_geometry_mm: 1.0
+  exterior_opening_mm: 1.0
+  level_cluster_mm: 75.0
+bounded_freedoms:
+  shaft_offset_m: [-0.9, 0.9]
+  shaft_width_m: [1.2, 2.1]
+  secondary_grid_offset_m: [-0.4, 0.4]
+  flexible_partition_offset_m: [-0.3, 0.3]
+protected_contract_is_hard: true

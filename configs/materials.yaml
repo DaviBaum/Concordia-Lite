@@ -1,0 +1,8 @@
+version: 1
+scope_note: Conceptual service-spine quantities; not fabrication takeoff.
+materials:
+  galvanized_duct: {density_kg_m3: 7850, nominal_sheet_thickness_m: 0.0008}
+  steel_pipe: {density_kg_m3: 7850, nominal_wall_thickness_m: 0.0026}
+  steel_tray: {mass_kg_per_m_by_width: {"0.2": 3.8, "0.3": 5.1}}
+  copper_conductor: {density_kg_m3: 8960}
+  glulam: {density_kg_m3: 470}

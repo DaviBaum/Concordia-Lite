@@ -1,0 +1,9 @@
+version: 1
+language_context: Finnish source naming with IFC4 and project-specific conventions
+unknown_policy: preserve_unknown
+qualification:
+  ventilation: required
+  hydronic: connectivity_and_demand_gate
+  sanitary: preserve_unless_high_confidence
+  electrical: deterministic_conceptual_radial_reconstruction_allowed
+  sprinkler: checked_visualized_not_hydraulically_optimized

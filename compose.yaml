@@ -1,0 +1,12 @@
+services:
+  concordia:
+    build: .
+    command: ["demo", "--run", "${CONCORDIA_RUN:?Set CONCORDIA_RUN to a sealed run ID}", "--host", "0.0.0.0"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./data:/app/data:ro
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"

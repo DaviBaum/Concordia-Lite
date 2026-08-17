@@ -1,0 +1,12 @@
+version: 1
+air_density_kg_m3: 1.204
+dynamic_viscosity_pa_s: 1.825e-5
+roughness_m: 0.00009
+friction_method: swamee_jain
+fan_efficiency: 0.68
+operating_hours_per_year: 3120
+maximum_velocity_m_s: 8.0
+fitting_k:
+  bend_90: 0.35
+  tee_branch: 0.8
+  transition: 0.2

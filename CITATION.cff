@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Concordia-Lite, cite this software and the Nordic BIM4LCA source project."
+title: "Concordia-Lite"
+type: software
+version: 0.1.0
+date-released: 2026-08-16
+license: Apache-2.0
+abstract: "A bounded coupled building-service search and evidence research prototype."
+authors:
+  - name: "Concordia-Lite contributors"
+preferred-citation:
+  type: software
+  title: "Concordia-Lite"
+  year: 2026
+  authors:
+    - name: "Concordia-Lite contributors"
+references:
+  - type: data
+    title: "BIM4LCA BIM Files"
+    authors:
+      - name: "Nordic Innovation"
+    publisher:
+      name: "Nordic Innovation"
+    year: 2024
+    url: "https://www.nordicsustainableconstruction.com/knowledge/2024/august/bim4lca-files"

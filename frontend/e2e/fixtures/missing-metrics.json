@@ -1,0 +1,9 @@
+{
+  "manifest": { "run_id": "invalid-run", "state": "completed", "presentation_mode": "recorded" },
+  "source": { "building_name": "Nordic Test Office", "attribution": "Test fixture only" },
+  "baseline_candidate_id": "candidate-baseline",
+  "candidates": [
+    { "candidate_id": "candidate-baseline", "status": "feasible", "metrics": {} }
+  ],
+  "evidence": []
+}

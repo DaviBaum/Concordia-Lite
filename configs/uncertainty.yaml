@@ -1,0 +1,18 @@
+version: 1
+sampling:
+  method: deterministic_seeded_uniform_monte_carlo
+  seed: campaign_seed
+  scenario_count_ci: 4
+  scenario_count_smoke_and_benchmark: 16
+  scenario_count_showcase_and_research: 100
+  release_role: post_verification_adversarial_gate_not_fidelity3
+correlation:
+  cost_factors: independent_prototype_assumption
+  carbon_factors: independent_prototype_assumption
+perturbations:
+  material_property_fraction: [-0.10, 0.10]
+  imposed_load_fraction: [-0.10, 0.15]
+  airflow_demand_fraction: [-0.10, 0.10]
+  hydronic_demand_fraction: [-0.10, 0.10]
+  efficiency_fraction: [-0.05, 0.05]
+  installation_tolerance_m: [-0.025, 0.025]

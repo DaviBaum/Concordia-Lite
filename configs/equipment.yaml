@@ -1,0 +1,5 @@
+version: 1
+conceptual:
+  supply_fan: {efficiency: 0.68, capacity_m3_s: 8.0}
+  hydronic_pump: {efficiency: 0.72, capacity_m3_s: 0.03}
+  electrical_panel: {capacity_a: 400, spare_capacity_fraction: 0.20}

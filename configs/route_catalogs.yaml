@@ -1,0 +1,13 @@
+version: 1
+ducts:
+  - {id: D400x250, width_m: 0.400, height_m: 0.250, insulation_m: 0.040}
+  - {id: D500x300, width_m: 0.500, height_m: 0.300, insulation_m: 0.040}
+  - {id: D600x350, width_m: 0.600, height_m: 0.350, insulation_m: 0.040}
+pipes:
+  - {id: P032, inner_diameter_m: 0.032, insulation_m: 0.030}
+  - {id: P040, inner_diameter_m: 0.040, insulation_m: 0.030}
+  - {id: P050, inner_diameter_m: 0.050, insulation_m: 0.040}
+trays:
+  - {id: T200, width_m: 0.200, height_m: 0.060}
+  - {id: T300, width_m: 0.300, height_m: 0.060}
+conductors_mm2: [16, 25, 35, 50, 70, 95]
