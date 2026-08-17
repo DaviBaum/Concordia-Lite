@@ -4,8 +4,9 @@
 
 from __future__ import annotations
 
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -37,7 +38,6 @@ from .common import (
     candidates,
     claim_display_statement,
     event_counts,
-    evidence_binding_index,
     first_metric_keys,
     format_metric,
     format_number,
@@ -48,6 +48,7 @@ from .common import (
     selected_candidate,
     source_contract_copy,
     status_counts,
+    stored_evidence_bindings,
     string_list,
     technical_evidence_sections,
     text,
@@ -64,6 +65,27 @@ ACID = colors.HexColor("#B8DC4A")
 RED = colors.HexColor("#B13E4B")
 BLUE = colors.HexColor("#3183B5")
 AMBER = colors.HexColor("#9B6A20")
+
+PDF_EVIDENCE_RECORD_LIMIT = 72
+PDF_EVIDENCE_BINDING_PREVIEW_LIMIT = 2
+PDF_TECHNICAL_SECTION_LINE_LIMIT = 14
+PDF_TECHNICAL_LINE_CHARACTER_LIMIT = 420
+_PDF_EVIDENCE_PRIORITY_ORDER = ("claim", "verification", "failure", "causal")
+
+
+@dataclass(frozen=True)
+class PdfEvidenceSelection:
+    """Bounded, deterministic human-readable projection of the complete evidence ledger."""
+
+    records: tuple[Mapping[str, Any], ...]
+    reasons_by_id: Mapping[str, tuple[str, ...]]
+    total_count: int
+    linked_count: int
+    limit: int
+
+    @property
+    def omitted_count(self) -> int:
+        return self.total_count - len(self.records)
 
 
 def _p(value: Any, style: ParagraphStyle) -> Paragraph:
@@ -317,19 +339,320 @@ def _page_heading(index: str, title: str, styles: dict[str, ParagraphStyle]) -> 
     return [_p(index, styles["eyebrow"]), _p(title, styles["h1"])]
 
 
+def _resolved_evidence_ids(value: Any, reference_index: Mapping[str, str]) -> set[str]:
+    """Resolve evidence IDs/hashes embedded in a stored projection without guessing."""
+
+    resolved: set[str] = set()
+    if isinstance(value, str):
+        evidence_id = reference_index.get(value)
+        if evidence_id:
+            resolved.add(evidence_id)
+    elif isinstance(value, Mapping):
+        for key, item in value.items():
+            resolved.update(_resolved_evidence_ids(key, reference_index))
+            resolved.update(_resolved_evidence_ids(item, reference_index))
+    elif isinstance(value, list):
+        for item in value:
+            resolved.update(_resolved_evidence_ids(item, reference_index))
+    return resolved
+
+
+def _pdf_evidence_selection(
+    bundle: Mapping[str, Any], limit: int = PDF_EVIDENCE_RECORD_LIMIT
+) -> PdfEvidenceSelection:
+    """Select a stable evidence subset for the bounded human-readable PDF.
+
+    Linked evidence is chosen first by round-robin across claim, verification,
+    failure, and causal categories. Remaining capacity is filled round-robin
+    across evaluator/fidelity/binding-kind strata. Complete evidence records remain
+    in the sealed portable ``demo_bundle.json``; claims and report identities remain
+    in ``claim_ledger.json``.
+    """
+
+    if limit < 1:
+        raise ValueError("PDF evidence selection limit must be positive")
+    evidence_rows = [as_mapping(item) for item in as_sequence(bundle.get("evidence"))]
+    evidence_by_id = {
+        text(item.get("evidence_id"), ""): item
+        for item in evidence_rows
+        if text(item.get("evidence_id"), "")
+    }
+    reference_index: dict[str, str] = {}
+    for evidence_id, item in evidence_by_id.items():
+        reference_index[evidence_id] = evidence_id
+        artifact_hash = text(item.get("artifact_hash"), "")
+        if artifact_hash:
+            reference_index[artifact_hash] = evidence_id
+
+    category_ids: dict[str, set[str]] = {
+        "claim": _resolved_evidence_ids(bundle.get("claims"), reference_index),
+        "verification": _resolved_evidence_ids(bundle.get("verification_reports"), reference_index),
+        "failure": _resolved_evidence_ids(bundle.get("failures"), reference_index),
+        "causal": _resolved_evidence_ids(
+            [bundle.get("counterfactual_effects"), bundle.get("causal_chains")],
+            reference_index,
+        ),
+    }
+
+    verification_candidates = {
+        text(as_mapping(report).get("candidate_id"), "")
+        for report in as_sequence(bundle.get("verification_reports"))
+        if text(as_mapping(report).get("candidate_id"), "")
+    }
+    causal_candidates = {
+        text(as_mapping(item).get(key), "")
+        for raw_group, key in (
+            (bundle.get("causal_chains"), "candidate_id"),
+            (bundle.get("causal_chains"), "baseline_candidate_id"),
+            (bundle.get("counterfactual_effects"), "compared_candidate_id"),
+        )
+        for item in as_sequence(raw_group)
+        if text(as_mapping(item).get(key), "")
+    }
+    for evidence_id, item in evidence_by_id.items():
+        bound_candidates = {
+            text(binding.get("candidate_id"), "")
+            for binding in stored_evidence_bindings(item)
+            if text(binding.get("candidate_id"), "")
+        }
+        if bound_candidates & verification_candidates:
+            category_ids["verification"].add(evidence_id)
+        if bound_candidates & causal_candidates:
+            category_ids["causal"].add(evidence_id)
+
+    reasons_by_id = {
+        evidence_id: tuple(
+            category
+            for category in _PDF_EVIDENCE_PRIORITY_ORDER
+            if evidence_id in category_ids[category]
+        )
+        for evidence_id in evidence_by_id
+    }
+    linked_ids = set().union(*(category_ids[category] for category in _PDF_EVIDENCE_PRIORITY_ORDER))
+    selected_ids: list[str] = []
+    selected_set: set[str] = set()
+    priority_queues = {
+        category: deque(sorted(category_ids[category])) for category in _PDF_EVIDENCE_PRIORITY_ORDER
+    }
+    while len(selected_ids) < limit and any(priority_queues.values()):
+        for category in _PDF_EVIDENCE_PRIORITY_ORDER:
+            queue = priority_queues[category]
+            while queue and queue[0] in selected_set:
+                queue.popleft()
+            if queue and len(selected_ids) < limit:
+                evidence_id = queue.popleft()
+                selected_ids.append(evidence_id)
+                selected_set.add(evidence_id)
+
+    strata: dict[tuple[str, str, str], deque[str]] = defaultdict(deque)
+    for evidence_id in sorted(evidence_by_id):
+        if evidence_id in selected_set:
+            continue
+        item = evidence_by_id[evidence_id]
+        binding_kinds = sorted(
+            {text(binding.get("kind"), "unbound") for binding in stored_evidence_bindings(item)}
+        )
+        stratum = (
+            text(item.get("evaluator"), "unknown"),
+            text(item.get("fidelity"), "unknown"),
+            ",".join(binding_kinds) or "unbound",
+        )
+        strata[stratum].append(evidence_id)
+    ordered_strata = sorted(strata)
+    while len(selected_ids) < limit and any(strata.values()):
+        for stratum in ordered_strata:
+            queue = strata[stratum]
+            if queue and len(selected_ids) < limit:
+                evidence_id = queue.popleft()
+                selected_ids.append(evidence_id)
+                selected_set.add(evidence_id)
+                reasons_by_id[evidence_id] = ("representative",)
+
+    return PdfEvidenceSelection(
+        records=tuple(evidence_by_id[evidence_id] for evidence_id in selected_ids),
+        reasons_by_id=reasons_by_id,
+        total_count=len(evidence_rows),
+        linked_count=len(linked_ids),
+        limit=limit,
+    )
+
+
+def _bounded_pdf_text(value: Any, limit: int = PDF_TECHNICAL_LINE_CHARACTER_LIMIT) -> str:
+    rendered = ascii_text(value).strip()
+    suffix = " ... [truncated; full value in demo_bundle.json]"
+    if len(rendered) <= limit:
+        return rendered
+    return rendered[: limit - len(suffix)].rstrip() + suffix
+
+
+def _bounded_pdf_section_lines(lines: list[str]) -> list[str]:
+    if len(lines) <= PDF_TECHNICAL_SECTION_LINE_LIMIT:
+        return [_bounded_pdf_text(line) for line in lines]
+    sample_limit = PDF_TECHNICAL_SECTION_LINE_LIMIT - 1
+    indexes = [index * (len(lines) - 1) // (sample_limit - 1) for index in range(sample_limit)]
+    selected = [_bounded_pdf_text(lines[index]) for index in indexes]
+    selected.append(
+        f"Bounded PDF excerpt: showing {sample_limit} of {len(lines)} stored lines; "
+        f"{len(lines) - sample_limit} omitted. Full values are in demo_bundle.json."
+    )
+    return selected
+
+
 def _technical_appendix_story(
-    bundle: Mapping[str, Any], styles: dict[str, ParagraphStyle]
+    bundle: Mapping[str, Any],
+    styles: dict[str, ParagraphStyle],
+    selection: PdfEvidenceSelection | None = None,
 ) -> list[Flowable]:
+    selection = selection or _pdf_evidence_selection(bundle)
+    bounded_bundle = dict(bundle)
+    bounded_bundle["evidence"] = list(selection.records)
     story: list[Flowable] = []
-    for index, (title, lines) in enumerate(technical_evidence_sections(bundle), start=1):
+    for index, (title, lines) in enumerate(technical_evidence_sections(bounded_bundle), start=1):
         story.extend(
             [
                 PageBreak(),
                 *_page_heading(f"07.{index} / TECHNICAL APPENDIX", title, styles),
-                *_bullets(lines, styles, "Unavailable - not stored in this run."),
+                *_bullets(
+                    _bounded_pdf_section_lines(lines),
+                    styles,
+                    "Unavailable - not stored in this run.",
+                ),
             ]
         )
     return story
+
+
+def _binding_preview(item: Mapping[str, Any]) -> str:
+    bindings = sorted(
+        stored_evidence_bindings(item),
+        key=lambda binding: (
+            text(binding.get("candidate_id"), ""),
+            text(binding.get("kind"), ""),
+            text(binding.get("key"), ""),
+            text(binding.get("unit"), ""),
+            text(binding.get("status"), ""),
+        ),
+    )
+    if not bindings:
+        return "Unbound - no explicit ownership binding stored"
+    rendered = [
+        f"{text(binding.get('candidate_id'))[:17]} | "
+        f"{text(binding.get('kind'))}/{text(binding.get('key'))} | "
+        f"{text(binding.get('unit'))} | {text(binding.get('status'), 'unknown')}"
+        for binding in bindings[:PDF_EVIDENCE_BINDING_PREVIEW_LIMIT]
+    ]
+    omitted = len(bindings) - len(rendered)
+    if omitted:
+        rendered.append(f"+{omitted} bindings in demo_bundle.json")
+    return _bounded_pdf_text("; ".join(rendered), 260)
+
+
+def _evidence_index_story(
+    bundle: Mapping[str, Any],
+    styles: dict[str, ParagraphStyle],
+    report_hash: str,
+    generated_at: str,
+    report_set_hash: str | None = None,
+    renderer_config_hash: str | None = None,
+    selection: PdfEvidenceSelection | None = None,
+) -> list[Flowable]:
+    selection = selection or _pdf_evidence_selection(bundle)
+    selected_ids = [text(item.get("evidence_id"), "") for item in selection.records]
+    selected_linked = sum(
+        1
+        for evidence_id in selected_ids
+        if any(
+            reason in _PDF_EVIDENCE_PRIORITY_ORDER
+            for reason in selection.reasons_by_id.get(evidence_id, ())
+        )
+    )
+    linked_omitted = max(selection.linked_count - selected_linked, 0)
+    reason_counts = {
+        reason: sum(
+            reason in selection.reasons_by_id.get(evidence_id, ()) for evidence_id in selected_ids
+        )
+        for reason in (*_PDF_EVIDENCE_PRIORITY_ORDER, "representative")
+    }
+    reason_summary = ", ".join(
+        f"{reason}={reason_counts[reason]}"
+        for reason in (*_PDF_EVIDENCE_PRIORITY_ORDER, "representative")
+    )
+    evidence_rows: list[list[Any]] = [
+        [
+            "Evidence ID",
+            "Why shown",
+            "Binding preview",
+            "Evaluator / solver",
+            "Fidelity",
+            "Hash prefix",
+        ]
+    ]
+    for item in selection.records:
+        evidence_id = text(item.get("evidence_id"), "")
+        evidence_rows.append(
+            [
+                evidence_id[:18],
+                " / ".join(selection.reasons_by_id.get(evidence_id, ("representative",))),
+                _binding_preview(item),
+                f"{text(item.get('evaluator'))} / "
+                f"{text(item.get('solver_version'), text(item.get('evaluator_version'), 'unknown'))}",
+                text(item.get("fidelity"), "unknown"),
+                text(item.get("artifact_hash"))[:18],
+            ]
+        )
+    if len(evidence_rows) == 1:
+        evidence_rows.append(["-", "-", "No evidence records stored", "-", "-", "-"])
+
+    manifest = as_mapping(bundle.get("manifest"))
+    run_id = text(manifest.get("run_id"), text(bundle.get("run_id")))
+    candidate_id = text(bundle.get("selected_candidate_id"), "No selected finalist")
+    commit = text(manifest.get("code_commit"))
+    disclosure = (
+        f"Bounded human-readable evidence index: {len(selection.records)} of "
+        f"{selection.total_count} complete records are shown; {selection.omitted_count} are omitted "
+        f"from the PDF. The renderer selects claim-, verification-, failure-, and causal-linked "
+        f"records first by deterministic category round-robin, then fills unused capacity by "
+        f"evaluator/fidelity/binding-kind strata. IDs are sorted within every category and stratum. "
+        f"The hard record limit is {selection.limit}; {selected_linked} of {selection.linked_count} "
+        f"linked records are shown and {linked_omitted} linked records are omitted when the limit "
+        "is saturated. Each record occupies one row and previews at most "
+        f"{PDF_EVIDENCE_BINDING_PREVIEW_LIMIT} bindings. Selected reason-tag counts (categories "
+        f"can overlap): {reason_summary}."
+    )
+    machine_pointer = (
+        "The full, unabridged evidence records and every explicit binding are preserved in "
+        "the sealed portable demo_bundle.json. All authoritative claims and report identities "
+        "are preserved in claim_ledger.json. report_artifacts.json records SHA-256 and byte-size "
+        "identities for the HTML, PDF, and claim ledger."
+    )
+    return [
+        *_page_heading("07 / TECHNICAL APPENDIX", "Bounded evidence artifact index", styles),
+        _p(disclosure, styles["callout"]),
+        _p(machine_pointer, styles["small"]),
+        _table(
+            evidence_rows,
+            [25 * mm, 22 * mm, 57 * mm, 31 * mm, 14 * mm, 18 * mm],
+            styles,
+        ),
+        Spacer(1, 5 * mm),
+        _p("Reproduction identity", styles["h2"]),
+        _p(
+            "The printed artifact index uses stable hash prefixes for legibility. Full evidence identifiers, hashes, records, and bindings are preserved in the sealed portable run bundle; the synchronized claim ledger preserves authoritative claims and report identities.",
+            styles["small"],
+        ),
+        _p(
+            f"Run: {run_id}\nCandidate: {candidate_id}\nCommit: {commit}\nGeneration time: {generated_at}\nCanonical report input SHA-256: {report_hash}"
+            + (f"\nReport set SHA-256: {report_set_hash}" if report_set_hash else "")
+            + (
+                f"\nRenderer/config SHA-256: {renderer_config_hash}" if renderer_config_hash else ""
+            ),
+            styles["mono"],
+        ),
+        _p(
+            "The canonical-input hash binds the schema-validated report projection. It does not independently authenticate the original source file or full run archive. The versioned report-set manifest separately records renderer identity plus exact output hashes and sizes.",
+            styles["small"],
+        ),
+    ]
 
 
 def _on_page_factory(
@@ -801,80 +1124,19 @@ def render_pdf(
         ]
     )
 
-    # Page 8+ - technical artifact index.
-    story.extend(_page_heading("07 / TECHNICAL APPENDIX", "Evidence artifact index", styles))
-    bindings_by_evidence = evidence_binding_index(bundle)
-    evidence_rows = [
-        [
-            "Evidence ID",
-            "Candidate",
-            "Binding",
-            "Unit",
-            "Evaluator / solver",
-            "Fidelity",
-            "Status",
-            "Hash prefix",
-        ]
-    ]
-    for raw in as_sequence(bundle.get("evidence")):
-        item = as_mapping(raw)
-        evidence_id = text(item.get("evidence_id"))
-        bindings = bindings_by_evidence.get(evidence_id, []) or [
-            {
-                "candidate_id": "Unavailable",
-                "kind": "unbound",
-                "key": "No explicit binding",
-                "unit": "Unavailable",
-                "status": "unknown",
-            }
-        ]
-        for binding in bindings:
-            evidence_rows.append(
-                [
-                    evidence_id[:15],
-                    text(binding.get("candidate_id"))[:15],
-                    f"{text(binding.get('kind'))}/{text(binding.get('key'))}",
-                    text(binding.get("unit")),
-                    f"{text(item.get('evaluator'))} / {text(item.get('solver_version'), text(item.get('evaluator_version'), 'unknown'))}",
-                    text(item.get("fidelity"), "unknown"),
-                    text(binding.get("status"), "unknown"),
-                    text(item.get("artifact_hash"))[:15],
-                ]
-            )
-    if len(evidence_rows) == 1:
-        evidence_rows.append(
-            ["-", "-", "-", "-", "No evidence records stored", "-", "unknown", "-"]
-        )
+    # Page 8+ - bounded technical artifact index.
+    evidence_selection = _pdf_evidence_selection(bundle)
     story.extend(
-        [
-            _table(
-                evidence_rows,
-                [23 * mm, 25 * mm, 28 * mm, 14 * mm, 30 * mm, 13 * mm, 14 * mm, 20 * mm],
-                styles,
-            ),
-            Spacer(1, 5 * mm),
-            _p("Reproduction identity", styles["h2"]),
-            _p(
-                "The printed artifact index uses stable hash prefixes for legibility. Full identifiers and hashes are preserved in the synchronized machine-readable claim ledger and portable run bundle.",
-                styles["small"],
-            ),
-            _p(
-                f"Run: {run_id}\nCandidate: {candidate_id}\nCommit: {commit}\nGeneration time: {generated_at}\nCanonical report input SHA-256: {report_hash}"
-                + (f"\nReport set SHA-256: {report_set_hash}" if report_set_hash else "")
-                + (
-                    f"\nRenderer/config SHA-256: {renderer_config_hash}"
-                    if renderer_config_hash
-                    else ""
-                ),
-                styles["mono"],
-            ),
-            _p(
-                "The canonical-input hash binds the schema-validated report projection. It does not independently authenticate the original source file or full run archive. The versioned report-set manifest separately records renderer identity plus exact output hashes and sizes.",
-                styles["small"],
-            ),
-        ]
+        _evidence_index_story(
+            bundle,
+            styles,
+            report_hash,
+            generated_at,
+            report_set_hash,
+            renderer_config_hash,
+            evidence_selection,
+        )
     )
-
-    story.extend(_technical_appendix_story(bundle, styles))
+    story.extend(_technical_appendix_story(bundle, styles, evidence_selection))
 
     doc.build(story)

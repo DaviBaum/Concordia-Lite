@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from reportlab.platypus import Table
 
 from concordia.evidence.bundle import _demo_bundle
 from concordia.kernel.hashing import canonical_hash as identity_hash
@@ -28,7 +29,16 @@ from concordia.reporting.common import (
     verification_failure_count,
 )
 from concordia.reporting.generator import _claim_ledger_claims
-from concordia.reporting.pdf import _page_footer_stamp, _styles, _technical_appendix_story
+from concordia.reporting.pdf import (
+    PDF_EVIDENCE_RECORD_LIMIT,
+    PDF_TECHNICAL_SECTION_LINE_LIMIT,
+    _binding_preview,
+    _evidence_index_story,
+    _page_footer_stamp,
+    _pdf_evidence_selection,
+    _styles,
+    _technical_appendix_story,
+)
 
 FIXTURE = Path(__file__).parents[2] / "frontend" / "e2e" / "fixtures" / "recorded-run.json"
 
@@ -1025,6 +1035,115 @@ def test_technical_appendix_covers_stored_evidence_and_explicit_absence() -> Non
     assert "Verification obligations and residuals" in pdf_text
     assert "airflow_conservation" in pdf_text
     assert "Ablation results: Unavailable - not stored in this run." in pdf_text
+
+
+def test_large_evidence_pdf_projection_is_deterministic_prioritized_and_bounded() -> None:
+    evidence = []
+    for index in range(1_700):
+        bindings = [
+            {
+                "candidate_id": f"candidate:{index:064x}",
+                "kind": "metric" if index % 2 else "constraint",
+                "key": f"stored_key_{index % 11}",
+                "unit": "1",
+                "status": "pass",
+            }
+        ]
+        if index == 0:
+            bindings = [
+                {
+                    "candidate_id": f"candidate:{binding_index:064x}",
+                    "kind": "metric",
+                    "key": "large_binding_set",
+                    "unit": "1",
+                    "status": "pass",
+                }
+                for binding_index in range(100)
+            ]
+        if index == 1_695:
+            bindings[0]["candidate_id"] = "candidate:verified"
+        if index == 1_693:
+            bindings[0]["candidate_id"] = "candidate:causal"
+        evidence.append(
+            {
+                "evidence_id": f"evidence:{index:064x}",
+                "artifact_hash": f"evidence-artifact:{index:064x}",
+                "evaluator": f"evaluator-{index % 7}",
+                "solver_version": "1.0",
+                "fidelity": f"fidelity_{index % 2}",
+                "bindings": bindings,
+            }
+        )
+
+    def evidence_id(index: int) -> str:
+        return evidence[index]["evidence_id"]
+
+    def artifact_hash(index: int) -> str:
+        return evidence[index]["artifact_hash"]
+
+    bundle = {
+        "manifest": {"run_id": "large-evidence-run", "code_commit": "fixture"},
+        "evidence": evidence,
+        "claims": [{"artifacts": [evidence_id(0), evidence_id(1_699)]}],
+        "verification_reports": [
+            {
+                "candidate_id": "candidate:verified",
+                "obligations": [{"evidence_id": evidence_id(1_698)}],
+            }
+        ],
+        "failures": [{"evidence_ids": [evidence_id(1_697)]}],
+        "counterfactual_effects": [
+            {
+                "compared_candidate_id": "candidate:causal",
+                "evidence_hash": artifact_hash(1_696),
+            }
+        ],
+        "causal_chains": [{"nodes": [{"evidence_hash": evidence_id(1_694)}]}],
+    }
+    selection = _pdf_evidence_selection(bundle)
+    reversed_selection = _pdf_evidence_selection({**bundle, "evidence": list(reversed(evidence))})
+    selected_ids = [item["evidence_id"] for item in selection.records]
+
+    assert selection.total_count == 1_700
+    assert len(selection.records) == PDF_EVIDENCE_RECORD_LIMIT == 72
+    assert selection.omitted_count == 1_628
+    assert selected_ids == [item["evidence_id"] for item in reversed_selection.records]
+    assert {
+        evidence_id(0),
+        evidence_id(1_693),
+        evidence_id(1_694),
+        evidence_id(1_695),
+        evidence_id(1_696),
+        evidence_id(1_697),
+        evidence_id(1_698),
+        evidence_id(1_699),
+    }.issubset(selected_ids)
+    assert "+98 bindings in demo_bundle.json" in _binding_preview(evidence[0])
+
+    styles = _styles()
+    index_story = _evidence_index_story(
+        bundle,
+        styles,
+        "canonical-input-hash",
+        "2026-08-16T12:30:00Z",
+        "report-set-hash",
+        "renderer-config-hash",
+        selection,
+    )
+    index_tables = [flowable for flowable in index_story if isinstance(flowable, Table)]
+    assert len(index_story) == 10
+    assert len(index_tables) == 1
+    assert len(index_tables[0]._cellvalues) == PDF_EVIDENCE_RECORD_LIMIT + 1
+    index_text = " ".join(
+        flowable.getPlainText() for flowable in index_story if hasattr(flowable, "getPlainText")
+    )
+    assert "72 of 1700 complete records" in index_text
+    assert "1628 are omitted" in index_text
+    assert "sealed portable demo_bundle.json" in index_text
+
+    appendix_story = _technical_appendix_story(bundle, styles, selection)
+    section_count = len(technical_evidence_sections({**bundle, "evidence": []}))
+    assert len(appendix_story) <= section_count * (PDF_TECHNICAL_SECTION_LINE_LIMIT + 3)
 
 
 def test_report_set_is_hash_validated_and_refuses_tampered_reuse(
