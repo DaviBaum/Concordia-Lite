@@ -50,9 +50,9 @@ def ensure_reference_patch(root: Path, commit: str) -> None:
 
 def read_overlay_payload(root: Path) -> bytes:
     chunk_dir = root / "scripts" / "oma_overlay"
-    parts = sorted(chunk_dir.glob("part*.b64"))
+    parts = sorted(chunk_dir.glob("chunk*.b64"))
     if not parts:
-        raise RuntimeError(f"no overlay chunks found in {chunk_dir}")
+        raise RuntimeError(f"no chunk*.b64 overlay chunks found in {chunk_dir}")
     encoded = "".join(part.read_text(encoding="ascii").strip() for part in parts)
     try:
         return base64.b64decode(encoded.encode("ascii"), validate=True)
