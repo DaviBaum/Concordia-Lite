@@ -57,7 +57,7 @@ The materialization workflow successfully:
 7. uploaded the validated production build as a workflow artifact;
 8. committed the fully materialized, deterministically formatted output to this branch.
 
-The generated Python source is normalized before it is committed. This human-authored update retriggers the repository’s full CI suite against the materialized branch rather than relying only on the investor-specific workflow.
+The generated Python source is normalized before it is committed. The full E2E suite keeps the real federation and route scenes instead of replacing them with visual mocks; CI serializes the WebGL tests and gives the complete investor-page render enough time to load the real model and 39-point frontier. This human-authored update retriggers the repository’s full CI suite against the final materialized branch.
 
 ## Local use
 
