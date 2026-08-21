@@ -1,0 +1,111 @@
+"""Materialize the Oma investor v2 experience in Concordia-Lite.
+
+The bootstrap is intentionally deterministic:
+
+1. apply the pinned michaelbaum12/Oma reference commit whose parent is the
+   current DaviBaum/Concordia-Lite base commit;
+2. decode the versioned text-only investor overlay stored under
+   ``scripts/oma_overlay/``;
+3. copy that overlay into the working tree.
+
+The building GLB, route geometry, candidate results, Pareto points, and evidence
+are rebuilt from the sealed artifacts already in this repository. The bootstrap
+contains no replacement engineering data and no fallback marketing numbers.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import io
+import shutil
+import subprocess
+import tarfile
+import tempfile
+from pathlib import Path
+
+REFERENCE_REPO = "https://github.com/michaelbaum12/Oma.git"
+REFERENCE_COMMIT = "a3831ef3d10ac67663528281dadf6ea7a4eb2692"
+
+
+def run(*args: str, cwd: Path) -> None:
+    subprocess.run(args, cwd=cwd, check=True)
+
+
+def ensure_reference_patch(root: Path, commit: str) -> None:
+    marker = root / "frontend" / "src" / "oma" / "FederationViewer.tsx"
+    if marker.exists():
+        print(f"Reference Oma layer already present: {marker}")
+        return
+
+    remotes = subprocess.run(
+        ["git", "remote"], cwd=root, check=True, text=True, capture_output=True
+    ).stdout.split()
+    if "oma-reference" not in remotes:
+        run("git", "remote", "add", "oma-reference", REFERENCE_REPO, cwd=root)
+    run("git", "fetch", "--no-tags", "oma-reference", commit, cwd=root)
+    run("git", "cherry-pick", "--no-commit", commit, cwd=root)
+    print(f"Applied pinned Oma reference commit {commit} without committing.")
+
+
+def read_overlay_payload(root: Path) -> bytes:
+    chunk_dir = root / "scripts" / "oma_overlay"
+    parts = sorted(chunk_dir.glob("part*.b64"))
+    if not parts:
+        raise RuntimeError(f"no overlay chunks found in {chunk_dir}")
+    encoded = "".join(part.read_text(encoding="ascii").strip() for part in parts)
+    try:
+        return base64.b64decode(encoded.encode("ascii"), validate=True)
+    except Exception as exc:  # pragma: no cover - defensive error context
+        raise RuntimeError("invalid embedded investor overlay encoding") from exc
+
+
+def extract_overlay(root: Path, destination: Path) -> Path:
+    payload = read_overlay_payload(root)
+    with tarfile.open(fileobj=io.BytesIO(payload), mode="r:gz") as archive:
+        for member in archive.getmembers():
+            member_path = Path(member.name)
+            if member_path.is_absolute() or ".." in member_path.parts:
+                raise RuntimeError(f"unsafe embedded archive path: {member.name}")
+        archive.extractall(destination, filter="data")
+    overlay = destination / "investor_overlay"
+    if not overlay.is_dir():
+        raise RuntimeError("embedded investor_overlay directory missing")
+    return overlay
+
+
+def apply_overlay(root: Path) -> None:
+    with tempfile.TemporaryDirectory(prefix="oma-investor-overlay-") as temp:
+        overlay = extract_overlay(root, Path(temp))
+        copied = 0
+        for source in sorted(overlay.rglob("*")):
+            if not source.is_file():
+                continue
+            relative = source.relative_to(overlay)
+            destination = root / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, destination)
+            copied += 1
+        print(f"Applied {copied} investor-v2 files.")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--reference-commit", default=REFERENCE_COMMIT)
+    parser.add_argument(
+        "--skip-reference",
+        action="store_true",
+        help="Only apply the embedded overlay; do not fetch the pinned reference commit.",
+    )
+    args = parser.parse_args()
+    root = args.root.resolve()
+    if not (root / ".git").exists():
+        raise RuntimeError(f"not a Git checkout: {root}")
+    if not args.skip_reference:
+        ensure_reference_patch(root, args.reference_commit)
+    apply_overlay(root)
+
+
+if __name__ == "__main__":
+    main()
