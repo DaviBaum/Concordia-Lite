@@ -178,8 +178,7 @@ def _routes_from_evidence(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "penetrations": len(route["penetration_ids"]),
                     "status": route["status"],
                     "points": [
-                        [p["x"]["value"], p["y"]["value"], p["z"]["value"]]
-                        for p in route["points"]
+                        [p["x"]["value"], p["y"]["value"], p["z"]["value"]] for p in route["points"]
                     ],
                 }
             )
@@ -222,8 +221,7 @@ def _bay_from_design(design: dict[str, Any]) -> dict[str, Any]:
             for s in p["shafts"]
         ],
         "lanes": [
-            {"id": lane["lane_id"], "elevation_m": qv(lane["elevation"])}
-            for lane in p["lanes"]
+            {"id": lane["lane_id"], "elevation_m": qv(lane["elevation"])} for lane in p["lanes"]
         ],
         "obstacles": [
             {
@@ -336,9 +334,7 @@ def _build_public_claims(
                 candidates_index=candidates_index,
             )
         approved = float(claim["numeric"])
-        validation_tolerance = (
-            0.051 if claim_id == "structural_utilization" else 0.015
-        )
+        validation_tolerance = 0.051 if claim_id == "structural_utilization" else 0.015
         if witness.computed_improvement + validation_tolerance < approved:
             raise ValueError(
                 f"public claim {claim_id} is unsupported: archive best "
