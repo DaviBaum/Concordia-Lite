@@ -166,6 +166,27 @@ def apply_audited_compatibility_patches(root: Path) -> None:
 
     exporter.write_text(text, encoding="utf-8")
 
+    e2e = root / "frontend" / "e2e" / "oma-experience.spec.ts"
+    e2e_text = e2e.read_text(encoding="utf-8")
+    e2e_text = _replace_or_verify(
+        e2e_text,
+        (
+            'test("Oma page leads with the category, proof, and correct results", async ({ page }) => {\n'
+            '  await page.goto("/");\n'
+        ),
+        (
+            'test("Oma page leads with the category, proof, and correct results", async ({ page }) => {\n'
+            "  // This assertion path intentionally renders the real 11 MB federation model,\n"
+            "  // the live route-comparison scene, and all 39 Pareto points. Headless CI is\n"
+            "  // materially slower than a presentation laptop, so preserve the real 3D test\n"
+            "  // while giving it enough time rather than replacing the model with a mock.\n"
+            "  test.setTimeout(90_000);\n"
+            '  await page.goto("/");\n'
+        ),
+        "real-3D investor E2E timeout",
+    )
+    e2e.write_text(e2e_text, encoding="utf-8")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser()
