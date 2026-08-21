@@ -110,13 +110,13 @@ def apply_audited_compatibility_patches(root: Path) -> None:
     exporter = root / "scripts" / "export_oma_demo_data.py"
     text = exporter.read_text(encoding="utf-8")
     old = (
-        "        approved = float(claim[\"numeric\"])\n"
+        '        approved = float(claim["numeric"])\n'
         "        if witness.computed_improvement + 0.015 < approved:\n"
     )
     new = (
-        "        approved = float(claim[\"numeric\"])\n"
+        '        approved = float(claim["numeric"])\n'
         "        validation_tolerance = (\n"
-        "            0.051 if claim_id == \"structural_utilization\" else 0.015\n"
+        '            0.051 if claim_id == "structural_utilization" else 0.015\n'
         "        )\n"
         "        if witness.computed_improvement + validation_tolerance < approved:\n"
     )
