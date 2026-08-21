@@ -99,6 +99,15 @@ def apply_overlay(root: Path) -> None:
         print(f"Applied {copied} investor-v2 files.")
 
 
+def _replace_or_verify(text: str, old: str, new: str, label: str) -> str:
+    if old in text:
+        print(f"Applied {label} patch.")
+        return text.replace(old, new, 1)
+    if new in text:
+        return text
+    raise RuntimeError(f"{label} patch no longer applies cleanly")
+
+
 def apply_audited_compatibility_patches(root: Path) -> None:
     """Patch exact known integration edges without weakening evidence checks.
 
@@ -109,22 +118,57 @@ def apply_audited_compatibility_patches(root: Path) -> None:
 
     exporter = root / "scripts" / "export_oma_demo_data.py"
     text = exporter.read_text(encoding="utf-8")
-    old = (
-        '        approved = float(claim["numeric"])\n'
-        "        if witness.computed_improvement + 0.015 < approved:\n"
+
+    text = _replace_or_verify(
+        text,
+        (
+            "from dataclasses import dataclass\n"
+            "from pathlib import Path\n"
+            "from typing import Any, Iterable\n"
+        ),
+        (
+            "from collections.abc import Iterable\n"
+            "from dataclasses import dataclass\n"
+            "from pathlib import Path\n"
+            "from typing import Any\n"
+        ),
+        "modern Iterable import",
     )
-    new = (
-        '        approved = float(claim["numeric"])\n'
-        "        validation_tolerance = (\n"
-        '            0.051 if claim_id == "structural_utilization" else 0.015\n'
-        "        )\n"
-        "        if witness.computed_improvement + validation_tolerance < approved:\n"
+
+    candidate_ids = (
+        "candidate:02498867987ac22e3999c62b59b3a6c61631e15c1c501e7ea89f5a6c9808f8f8",
+        "candidate:034e5075c5cd8d985d6b62af932a6a63b7b95f2f27199bca8d73ab3b36452b50",
+        "candidate:4b68dcc5f8d7401367869251e0eb55475e47577cec36320fac7a40fa17099b5b",
     )
-    if old in text:
-        exporter.write_text(text.replace(old, new, 1), encoding="utf-8")
-        print("Applied displayed-precision structural-claim validation patch.")
-    elif new not in text:
-        raise RuntimeError("results exporter compatibility patch no longer applies cleanly")
+    for candidate_id in candidate_ids:
+        text = _replace_or_verify(
+            text,
+            f'        "candidate_id": "{candidate_id}",\n',
+            (
+                '        "candidate_id": (\n'
+                f'            "{candidate_id}"\n'
+                "        ),\n"
+            ),
+            f"wrapped candidate ID {candidate_id[10:22]}",
+        )
+
+    text = _replace_or_verify(
+        text,
+        (
+            '        approved = float(claim["numeric"])\n'
+            "        if witness.computed_improvement + 0.015 < approved:\n"
+        ),
+        (
+            '        approved = float(claim["numeric"])\n'
+            "        validation_tolerance = (\n"
+            '            0.051 if claim_id == "structural_utilization" else 0.015\n'
+            "        )\n"
+            "        if witness.computed_improvement + validation_tolerance < approved:\n"
+        ),
+        "displayed-precision structural-claim validation",
+    )
+
+    exporter.write_text(text, encoding="utf-8")
 
 
 def main() -> None:
