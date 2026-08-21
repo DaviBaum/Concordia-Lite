@@ -1,0 +1,9 @@
+{
+  "query": "301 Howard Street, San Francisco, CA",
+  "latitude": 37.7895047,
+  "longitude": -122.3943021,
+  "display_name": "301;305;315, Howard Street, Transbay, Financial District, South of Market, San Francisco, California, 94105, United States",
+  "osm_type": "way",
+  "osm_id": 1309156966,
+  "provider": "nominatim"
+}

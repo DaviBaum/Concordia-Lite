@@ -7,7 +7,7 @@ const invalidFixture = path.join(import.meta.dirname, "fixtures", "missing-metri
 
 async function openPortableRun(page: Page) {
   await page.route("**/api/runs", (route) => route.fulfill({ json: { runs: [] } }));
-  await page.goto("/");
+  await page.goto("/#instrument");
   await page.getByRole("button", { name: "Open portable JSON" }).click();
   await page.locator('input[type="file"]').setInputFiles(fixture);
   await expect(page.getByText("Nordic Test Office", { exact: true })).toBeVisible();
@@ -36,7 +36,7 @@ test("portable run drives layers, Pareto selection, and evidence", async ({ page
 
 test("empty API and invalid metric bundle remain honest", async ({ page }) => {
   await page.route("**/api/runs", (route) => route.fulfill({ json: { runs: [] } }));
-  await page.goto("/");
+  await page.goto("/#instrument");
   await expect(page.getByText("No completed run bundles exposed")).toBeVisible();
   await expect(page.getByText("The application will not load a sample campaign as though it were real.")).toBeVisible();
   await page.getByRole("button", { name: "Open portable JSON" }).click();
@@ -108,7 +108,7 @@ test("API mode runs one cache-disconnected challenge and exposes stored reports"
     });
   });
 
-  await page.goto("/");
+  await page.goto("/#instrument");
   await page.getByRole("button", { name: new RegExp(initial.manifest.run_id) }).click();
   await expect(page.getByRole("region", { name: "API run actions" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Projection JSON" })).toHaveAttribute("href", new RegExp(`/api/runs/${initial.manifest.run_id}/bundle$`));

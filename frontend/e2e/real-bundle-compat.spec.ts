@@ -57,7 +57,7 @@ test("current engineering bundle replays without schema drift", async ({ page })
   test.skip(!fs.existsSync(bundlePath), "No generated engineering bundle is available in this clean environment.");
   const bundle = readBundle();
   await routeRun(page, bundle);
-  await page.goto("/");
+  await page.goto("/#instrument");
   await page.getByRole("button", { name: new RegExp(bundle.manifest.run_id) }).click();
   await expect(page.getByRole("heading", { name: bundle.source.building_name })).toBeVisible();
   await expect(page.getByText(
@@ -95,7 +95,7 @@ test("packaged source federation GLB requests real bytes and renders WebGL", asy
   expect(expectedBytes).toBeGreaterThan(1_000_000);
   const requests = await routeRun(page, bundle);
   const navigationStartedAt = Date.now();
-  await page.goto("/");
+  await page.goto("/#instrument");
   await page.getByRole("button", { name: new RegExp(bundle.manifest.run_id) }).click();
   await expect(page.getByRole("heading", { name: bundle.source.building_name })).toBeVisible();
   const bundleVisibleMs = Date.now() - navigationStartedAt;
