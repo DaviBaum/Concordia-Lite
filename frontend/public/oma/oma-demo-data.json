@@ -1,0 +1,2216 @@
+{
+ "schema": "oma-demo-data.v2",
+ "provenance": {
+  "run_id": "run_c0f34268ae529f0c",
+  "code_commit": "d368243dbd8e3e170e7644341c640c023417b4a0",
+  "seed": 20260816,
+  "completed_at": "2026-08-17T02:14:50.147947Z",
+  "recorded_wall_time_s": 384.3140211000009,
+  "source_building": "Nordic BIM4LCA Timber Office - Building Permit phase",
+  "source_attribution": "Nordic BIM4LCA Timber Office - Building Permit phase; \u00a9 2024 Nordic Innovation; publisher Nordic Innovation; licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).",
+  "source_status": "professionally authored multidisciplinary research design; service-spine optimization eligibility is unqualified pending architectural-intent review",
+  "glb_sha256": "aaacd4b8a0a256a2ba5536a6f8610902dea5c28714793ece6e76f94fb0f6ed58",
+  "note": "All raw engineering values and geometry are read from sealed run artifacts. Public headline claims are conservative and re-validated at export time."
+ },
+ "counts": {
+  "explicit_proposals": 704,
+  "feasible": 608,
+  "infeasible_rejected": 96,
+  "repair_attempts": 96,
+  "repair_successes": 52,
+  "pareto": 39,
+  "verified_finalists": 0,
+  "wall_time_s": 384.3140211000009
+ },
+ "public_claims": {
+  "distribution_energy": {
+   "display": "5.6%",
+   "approved_numeric": 5.6,
+   "computed_best_numeric": 5.6271,
+   "label": "lower modeled distribution energy",
+   "scope": "modeled",
+   "metric": "annual_distribution_energy",
+   "kind": "percent_lower",
+   "baseline": 1530.853553931239,
+   "candidate": 1444.7107537710751,
+   "unit": "kWh",
+   "candidate_id": "candidate:46c5d5e5d88b5207bb1cf51c92fc542a78fb3c2a4af49c3802418d39b58372d6",
+   "candidate_status": "dominated",
+   "pareto_member": false,
+   "model_scope": "conceptual modeled scope",
+   "verified_against_sealed_archive": true
+  },
+  "fan_energy": {
+   "display": "15.1%",
+   "approved_numeric": 15.1,
+   "computed_best_numeric": 15.1068,
+   "label": "lower modeled fan energy",
+   "scope": "modeled",
+   "metric": "fan_energy",
+   "kind": "percent_lower",
+   "baseline": 195.29637497491018,
+   "candidate": 165.79331615138076,
+   "unit": "kWh",
+   "candidate_id": "candidate:ed9b479209842a90b71989acc321e303ee8c2a8dd950be4fa9368cef393afe30",
+   "candidate_status": "dominated",
+   "pareto_member": false,
+   "model_scope": "conceptual modeled scope",
+   "verified_against_sealed_archive": true
+  },
+  "feeder_losses": {
+   "display": "5.4%",
+   "approved_numeric": 5.4,
+   "computed_best_numeric": 5.4054,
+   "label": "lower modeled feeder losses",
+   "scope": "modeled",
+   "metric": "feeder_loss_energy",
+   "kind": "percent_lower",
+   "baseline": 1110.8222222222223,
+   "candidate": 1050.7777777777778,
+   "unit": "kWh",
+   "candidate_id": "candidate:a4e36ba061ee2ce296434b380a5ed5e7f6c3a673c2d0872f07bff1ffd3803c86",
+   "candidate_status": "dominated",
+   "pareto_member": false,
+   "model_scope": "conceptual modeled scope",
+   "verified_against_sealed_archive": true
+  },
+  "penetrations": {
+   "display": "50%",
+   "approved_numeric": 50.0,
+   "computed_best_numeric": 50.0,
+   "label": "fewer structural penetrations",
+   "scope": "conceptual",
+   "metric": "penetration_count",
+   "kind": "percent_lower",
+   "baseline": 2.0,
+   "candidate": 1.0,
+   "unit": "1",
+   "candidate_id": "candidate:46c5d5e5d88b5207bb1cf51c92fc542a78fb3c2a4af49c3802418d39b58372d6",
+   "candidate_status": "dominated",
+   "pareto_member": false,
+   "model_scope": "conceptual modeled scope",
+   "verified_against_sealed_archive": true
+  },
+  "assembly_variants": {
+   "display": "40%",
+   "approved_numeric": 40.0,
+   "computed_best_numeric": 40.0,
+   "label": "fewer service-rack / assembly variants",
+   "scope": "conceptual",
+   "metric": "unique_assembly_families",
+   "kind": "percent_lower",
+   "baseline": 5.0,
+   "candidate": 3.0,
+   "unit": "1",
+   "candidate_id": "candidate:0f34890ca7948d798942cb2272659a7086659d2d333363c809391564cbcd2abc",
+   "candidate_status": "dominated",
+   "pareto_member": false,
+   "model_scope": "conceptual modeled scope",
+   "verified_against_sealed_archive": true
+  },
+  "usable_area": {
+   "display": "0.44 m\u00b2",
+   "approved_numeric": 0.44,
+   "computed_best_numeric": 0.44,
+   "label": "usable area recovered",
+   "scope": "conceptual",
+   "metric": "usable_area",
+   "kind": "absolute_higher",
+   "baseline": 90.56,
+   "candidate": 91.0,
+   "unit": "m2",
+   "candidate_id": "candidate:a4e36ba061ee2ce296434b380a5ed5e7f6c3a673c2d0872f07bff1ffd3803c86",
+   "candidate_status": "dominated",
+   "pareto_member": false,
+   "model_scope": "conceptual modeled scope",
+   "verified_against_sealed_archive": true
+  },
+  "modeled_cost": {
+   "display": "\u22488.9%",
+   "approved_numeric": 8.9,
+   "computed_best_numeric": 13.5307,
+   "label": "lower modeled cost",
+   "scope": "proxy",
+   "metric": "modeled_cost",
+   "kind": "percent_lower",
+   "baseline": 11346.96,
+   "candidate": 9811.64,
+   "unit": "EUR",
+   "candidate_id": "candidate:ed2793b9ebe2db1b44ce3da6ef6d453689348e1a66c3926ed830c0ce914ee2ad",
+   "candidate_status": "pareto",
+   "pareto_member": true,
+   "model_scope": "prototype unsupported search proxy",
+   "verified_against_sealed_archive": true
+  },
+  "carbon_proxy": {
+   "display": "\u22483.5%",
+   "approved_numeric": 3.5,
+   "computed_best_numeric": 4.0367,
+   "label": "lower embodied-carbon proxy",
+   "scope": "proxy",
+   "metric": "modeled_carbon_a1_a3",
+   "kind": "percent_lower",
+   "baseline": 777.61,
+   "candidate": 746.22,
+   "unit": "kgCO2e",
+   "candidate_id": "candidate:ed2793b9ebe2db1b44ce3da6ef6d453689348e1a66c3926ed830c0ce914ee2ad",
+   "candidate_status": "pareto",
+   "pareto_member": true,
+   "model_scope": "prototype unsupported search proxy",
+   "verified_against_sealed_archive": true
+  },
+  "structural_utilization": {
+   "display": "\u22486.4%",
+   "approved_numeric": 6.4,
+   "computed_best_numeric": 6.383,
+   "label": "lower conceptual structural utilization in one alternative",
+   "scope": "conceptual",
+   "metric": "structural_utilization",
+   "kind": "percent_lower_structural",
+   "baseline": 0.797448,
+   "candidate": 0.746547,
+   "unit": "ratio",
+   "candidate_id": "candidate:4b68dcc5f8d7401367869251e0eb55475e47577cec36320fac7a40fa17099b5b",
+   "candidate_status": "pareto",
+   "pareto_member": true,
+   "model_scope": "conceptual structural proxy",
+   "verified_against_sealed_archive": true
+  }
+ },
+ "bay": {
+  "width_m": 12.0,
+  "depth_m": 8.0,
+  "clear_height_m": 3.2,
+  "shafts": [
+   {
+    "id": "shaft_west",
+    "x": 4.0,
+    "y": 4.0,
+    "width_m": 1.2,
+    "depth_m": 1.2
+   },
+   {
+    "id": "shaft_east",
+    "x": 8.0,
+    "y": 4.0,
+    "width_m": 1.0,
+    "depth_m": 1.0
+   }
+  ],
+  "lanes": [
+   {
+    "id": "lane_low",
+    "elevation_m": 2.05
+   },
+   {
+    "id": "lane_mid",
+    "elevation_m": 2.28
+   },
+   {
+    "id": "lane_high",
+    "elevation_m": 2.58
+   },
+   {
+    "id": "lane_top",
+    "elevation_m": 2.95
+   }
+  ],
+  "obstacles": [
+   {
+    "id": "sid:5997a48687e57f206c11714800fb5cb7fbb5dec78952404091b99684a6d5be67",
+    "role": "secondary timber beam crossing service bay",
+    "min": [
+     5.75,
+     0.0,
+     2.3
+    ],
+    "max": [
+     6.25,
+     8.0,
+     2.62
+    ]
+   }
+  ],
+  "building_name": "Nordic BIM4LCA Timber Office - Building Permit phase",
+  "attribution": "Nordic BIM4LCA Timber Office - Building Permit phase; \u00a9 2024 Nordic Innovation; publisher Nordic Innovation; licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)."
+ },
+ "baseline": {
+  "choice": {
+   "electrical_lane_id": "lane_high",
+   "equipment_option_id": "equipment_north",
+   "hydronic_lane_id": "lane_low",
+   "shaft_id": "shaft_west",
+   "shared_rack": false,
+   "structural_catalog_id": "GLT-L",
+   "ventilation_lane_id": "lane_mid"
+  },
+  "metrics": {
+   "annual_distribution_energy": {
+    "value": 1530.853553931239,
+    "unit": "kWh",
+    "evidence_id": "evidence:f92b9d2b6ecf8f594ed66921a4b05756a1048eaa860122f3df8f4a320f32b4cd",
+    "label": "Annual modeled distribution energy",
+    "model_scope": "conceptual modeled scope"
+   },
+   "fan_energy": {
+    "value": 195.29637497491018,
+    "unit": "kWh",
+    "evidence_id": "evidence:1ff5dadbc8b0bbc92d8e205e2ced08d48ab4cfe5dd62fd872037a27a305c99eb",
+    "label": "Annual modeled fan distribution energy",
+    "model_scope": "conceptual modeled scope"
+   },
+   "feeder_loss_energy": {
+    "value": 1110.8222222222223,
+    "unit": "kWh",
+    "evidence_id": "evidence:1d99693de0b7bddde808bb13ba0b9bcb6cf0e12ca4e82771a88ea73d586556bb",
+    "label": "Annual modeled feeder loss",
+    "model_scope": "conceptual modeled scope"
+   },
+   "modeled_carbon_a1_a3": {
+    "value": 777.61,
+    "unit": "kgCO2e",
+    "evidence_id": "evidence:a27d217cdabf9431976fbed40adb68a2c045de70b82902ffc5e66cd5b0d2ac47",
+    "label": "Prototype unsupported A1-A3 carbon proxy (not a headline claim)",
+    "model_scope": "prototype unsupported search proxy"
+   },
+   "modeled_cost": {
+    "value": 11346.96,
+    "unit": "EUR",
+    "evidence_id": "evidence:a27d217cdabf9431976fbed40adb68a2c045de70b82902ffc5e66cd5b0d2ac47",
+    "label": "Prototype unsupported modeled-cost proxy (not a headline claim)",
+    "model_scope": "prototype unsupported search proxy"
+   },
+   "penetration_count": {
+    "value": 2.0,
+    "unit": "1",
+    "evidence_id": "evidence:36476aeced879acd1203a2f5682bed986cca6312e880f8ce841b3f456e830150",
+    "label": "Modeled structural penetration count",
+    "model_scope": "conceptual modeled scope"
+   },
+   "pump_energy": {
+    "value": 224.73495673410653,
+    "unit": "kWh",
+    "evidence_id": "evidence:8003477b7da546241eb4ee0db5b68513686b9e76aff52adcfdbc36b440150dad",
+    "label": "Annual modeled pump distribution energy",
+    "model_scope": "conceptual modeled scope"
+   },
+   "supported_cost_coverage": {
+    "value": 0.0,
+    "unit": "1",
+    "evidence_id": "evidence:a27d217cdabf9431976fbed40adb68a2c045de70b82902ffc5e66cd5b0d2ac47",
+    "label": "Supported modeled cost coverage",
+    "model_scope": "conceptual modeled scope"
+   },
+   "unique_assembly_families": {
+    "value": 5.0,
+    "unit": "1",
+    "evidence_id": "evidence:36476aeced879acd1203a2f5682bed986cca6312e880f8ce841b3f456e830150",
+    "label": "Unique service-rack/assembly families",
+    "model_scope": "conceptual modeled scope"
+   },
+   "usable_area": {
+    "value": 90.56,
+    "unit": "m2",
+    "evidence_id": "evidence:36476aeced879acd1203a2f5682bed986cca6312e880f8ce841b3f456e830150",
+    "label": "Usable area inside protected envelope",
+    "model_scope": "conceptual modeled scope"
+   },
+   "ventilation_route_length": {
+    "value": 17.5,
+    "unit": "m",
+    "evidence_id": "evidence:b0d2c911bd24038c1ca186672e68502bf04941d59f388bea4d7a21c766f4987d",
+    "label": "Major ventilation route length",
+    "model_scope": "conceptual modeled scope"
+   }
+  },
+  "routes": [
+   {
+    "system": "ventilation",
+    "lane_id": "lane_mid",
+    "length_m": 17.5,
+    "bends": 3,
+    "penetrations": 1,
+    "status": "pass",
+    "points": [
+     [
+      0.0,
+      1.5,
+      2.28
+     ],
+     [
+      1.0,
+      1.5,
+      2.28
+     ],
+     [
+      2.0,
+      1.5,
+      2.28
+     ],
+     [
+      3.0,
+      1.5,
+      2.28
+     ],
+     [
+      4.0,
+      1.5,
+      2.28
+     ],
+     [
+      4.0,
+      2.0,
+      2.28
+     ],
+     [
+      4.0,
+      3.0,
+      2.28
+     ],
+     [
+      4.0,
+      4.0,
+      2.28
+     ],
+     [
+      5.0,
+      4.0,
+      2.28
+     ],
+     [
+      6.0,
+      4.0,
+      2.28
+     ],
+     [
+      7.0,
+      4.0,
+      2.28
+     ],
+     [
+      8.0,
+      4.0,
+      2.28
+     ],
+     [
+      9.0,
+      4.0,
+      2.28
+     ],
+     [
+      10.0,
+      4.0,
+      2.28
+     ],
+     [
+      11.0,
+      4.0,
+      2.28
+     ],
+     [
+      12.0,
+      4.0,
+      2.28
+     ],
+     [
+      12.0,
+      5.0,
+      2.28
+     ],
+     [
+      12.0,
+      6.0,
+      2.28
+     ],
+     [
+      12.0,
+      7.0,
+      2.28
+     ]
+    ]
+   },
+   {
+    "system": "hydronic",
+    "lane_id": "lane_low",
+    "length_m": 12.5,
+    "bends": 2,
+    "penetrations": 0,
+    "status": "pass",
+    "points": [
+     [
+      0.0,
+      4.5,
+      2.05
+     ],
+     [
+      1.0,
+      4.5,
+      2.05
+     ],
+     [
+      2.0,
+      4.5,
+      2.05
+     ],
+     [
+      3.0,
+      4.5,
+      2.05
+     ],
+     [
+      4.0,
+      4.5,
+      2.05
+     ],
+     [
+      4.0,
+      4.0,
+      2.05
+     ],
+     [
+      5.0,
+      4.0,
+      2.05
+     ],
+     [
+      6.0,
+      4.0,
+      2.05
+     ],
+     [
+      7.0,
+      4.0,
+      2.05
+     ],
+     [
+      8.0,
+      4.0,
+      2.05
+     ],
+     [
+      9.0,
+      4.0,
+      2.05
+     ],
+     [
+      10.0,
+      4.0,
+      2.05
+     ],
+     [
+      11.0,
+      4.0,
+      2.05
+     ],
+     [
+      12.0,
+      4.0,
+      2.05
+     ]
+    ]
+   },
+   {
+    "system": "electrical",
+    "lane_id": "lane_high",
+    "length_m": 18.5,
+    "bends": 2,
+    "penetrations": 1,
+    "status": "pass",
+    "points": [
+     [
+      0.0,
+      7.5,
+      2.58
+     ],
+     [
+      0.0,
+      7.0,
+      2.58
+     ],
+     [
+      0.0,
+      6.0,
+      2.58
+     ],
+     [
+      0.0,
+      5.0,
+      2.58
+     ],
+     [
+      0.0,
+      4.0,
+      2.58
+     ],
+     [
+      1.0,
+      4.0,
+      2.58
+     ],
+     [
+      2.0,
+      4.0,
+      2.58
+     ],
+     [
+      3.0,
+      4.0,
+      2.58
+     ],
+     [
+      4.0,
+      4.0,
+      2.58
+     ],
+     [
+      5.0,
+      4.0,
+      2.58
+     ],
+     [
+      6.0,
+      4.0,
+      2.58
+     ],
+     [
+      7.0,
+      4.0,
+      2.58
+     ],
+     [
+      8.0,
+      4.0,
+      2.58
+     ],
+     [
+      9.0,
+      4.0,
+      2.58
+     ],
+     [
+      10.0,
+      4.0,
+      2.58
+     ],
+     [
+      11.0,
+      4.0,
+      2.58
+     ],
+     [
+      12.0,
+      4.0,
+      2.58
+     ],
+     [
+      12.0,
+      3.0,
+      2.58
+     ],
+     [
+      12.0,
+      2.0,
+      2.58
+     ],
+     [
+      12.0,
+      1.0,
+      2.58
+     ]
+    ]
+   }
+  ],
+  "structural_utilization": 0.797448
+ },
+ "featured": [
+  {
+   "key": "energy",
+   "name": "Energy / Distribution",
+   "candidate_id": "candidate:02498867987ac22e3999c62b59b3a6c61631e15c1c501e7ea89f5a6c9808f8f8",
+   "status": "dominated",
+   "pareto_member": false,
+   "verification_status": "unknown",
+   "topology_family": "shaft_west|lane_mid|lane_low|lane_mid|GLT-H|equipment_south|shared",
+   "choice": {
+    "electrical_lane_id": "lane_mid",
+    "equipment_option_id": "equipment_south",
+    "hydronic_lane_id": "lane_low",
+    "shaft_id": "shaft_west",
+    "shared_rack": true,
+    "structural_catalog_id": "GLT-H",
+    "ventilation_lane_id": "lane_mid"
+   },
+   "metrics": {
+    "annual_distribution_energy": {
+     "baseline": 1530.853553931239,
+     "candidate": 1444.7107537710751,
+     "unit": "kWh",
+     "percent_change": -5.63,
+     "evidence_id": "evidence:9e962fe097c2629e1ee8c8fbeb53b8f09d22886af9b100f5208723cae7b356d2",
+     "model_scope": "conceptual modeled scope"
+    },
+    "fan_energy": {
+     "baseline": 195.29637497491018,
+     "candidate": 169.19801925919077,
+     "unit": "kWh",
+     "percent_change": -13.36,
+     "evidence_id": "evidence:e45e74b4feba2430b019be7bdab90fbddc417330bed7db4e2763f2af42c0bcdf",
+     "model_scope": "conceptual modeled scope"
+    },
+    "pump_energy": {
+     "baseline": 224.73495673410653,
+     "candidate": 224.73495673410653,
+     "unit": "kWh",
+     "percent_change": 0.0,
+     "evidence_id": "evidence:8003477b7da546241eb4ee0db5b68513686b9e76aff52adcfdbc36b440150dad",
+     "model_scope": "conceptual modeled scope"
+    },
+    "feeder_loss_energy": {
+     "baseline": 1110.8222222222223,
+     "candidate": 1050.7777777777778,
+     "unit": "kWh",
+     "percent_change": -5.41,
+     "evidence_id": "evidence:d09679242a8fd80a3b492f45dc83e81d118364081c5da279f5529afb7351553a",
+     "model_scope": "conceptual modeled scope"
+    },
+    "modeled_cost": {
+     "baseline": 11346.96,
+     "candidate": 12870.248,
+     "unit": "EUR",
+     "percent_change": 13.42,
+     "evidence_id": "evidence:c30ebc5aa24622707ce3291c356e90eebd11fa35d1b9d31a83654c669e3ef4c7",
+     "model_scope": "prototype unsupported search proxy"
+    },
+    "modeled_carbon_a1_a3": {
+     "baseline": 777.61,
+     "candidate": 881.1239999999999,
+     "unit": "kgCO2e",
+     "percent_change": 13.31,
+     "evidence_id": "evidence:c30ebc5aa24622707ce3291c356e90eebd11fa35d1b9d31a83654c669e3ef4c7",
+     "model_scope": "prototype unsupported search proxy"
+    },
+    "penetration_count": {
+     "baseline": 2.0,
+     "candidate": 2.0,
+     "unit": "1",
+     "percent_change": 0.0,
+     "evidence_id": "evidence:d6b02965088a359987ad11ba215456fea6a5241dd81e3c96778fe20935684109",
+     "model_scope": "conceptual modeled scope"
+    },
+    "unique_assembly_families": {
+     "baseline": 5.0,
+     "candidate": 4.0,
+     "unit": "1",
+     "percent_change": -20.0,
+     "evidence_id": "evidence:d6b02965088a359987ad11ba215456fea6a5241dd81e3c96778fe20935684109",
+     "model_scope": "conceptual modeled scope"
+    },
+    "usable_area": {
+     "baseline": 90.56,
+     "candidate": 90.56,
+     "unit": "m2",
+     "percent_change": 0.0,
+     "evidence_id": "evidence:d6b02965088a359987ad11ba215456fea6a5241dd81e3c96778fe20935684109",
+     "model_scope": "conceptual modeled scope"
+    },
+    "ventilation_route_length": {
+     "baseline": 17.5,
+     "candidate": 18.5,
+     "unit": "m",
+     "percent_change": 5.71,
+     "evidence_id": "evidence:d4a75de5976b654acf5db88f06fa7a347e61d0f365c748ce78d96edf1a386660",
+     "model_scope": "conceptual modeled scope"
+    }
+   },
+   "routes": [
+    {
+     "system": "ventilation",
+     "lane_id": "lane_mid",
+     "length_m": 18.5,
+     "bends": 2,
+     "penetrations": 1,
+     "status": "pass",
+     "points": [
+      [
+       0.0,
+       0.5,
+       2.28
+      ],
+      [
+       0.0,
+       1.0,
+       2.28
+      ],
+      [
+       0.0,
+       2.0,
+       2.28
+      ],
+      [
+       0.0,
+       3.0,
+       2.28
+      ],
+      [
+       0.0,
+       4.0,
+       2.28
+      ],
+      [
+       1.0,
+       4.0,
+       2.28
+      ],
+      [
+       2.0,
+       4.0,
+       2.28
+      ],
+      [
+       3.0,
+       4.0,
+       2.28
+      ],
+      [
+       4.0,
+       4.0,
+       2.28
+      ],
+      [
+       5.0,
+       4.0,
+       2.28
+      ],
+      [
+       6.0,
+       4.0,
+       2.28
+      ],
+      [
+       7.0,
+       4.0,
+       2.28
+      ],
+      [
+       8.0,
+       4.0,
+       2.28
+      ],
+      [
+       9.0,
+       4.0,
+       2.28
+      ],
+      [
+       10.0,
+       4.0,
+       2.28
+      ],
+      [
+       11.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       5.0,
+       2.28
+      ],
+      [
+       12.0,
+       6.0,
+       2.28
+      ],
+      [
+       12.0,
+       7.0,
+       2.28
+      ]
+     ]
+    },
+    {
+     "system": "hydronic",
+     "lane_id": "lane_low",
+     "length_m": 12.5,
+     "bends": 2,
+     "penetrations": 0,
+     "status": "pass",
+     "points": [
+      [
+       0.0,
+       3.5,
+       2.05
+      ],
+      [
+       1.0,
+       3.5,
+       2.05
+      ],
+      [
+       2.0,
+       3.5,
+       2.05
+      ],
+      [
+       3.0,
+       3.5,
+       2.05
+      ],
+      [
+       4.0,
+       3.5,
+       2.05
+      ],
+      [
+       4.0,
+       4.0,
+       2.05
+      ],
+      [
+       5.0,
+       4.0,
+       2.05
+      ],
+      [
+       6.0,
+       4.0,
+       2.05
+      ],
+      [
+       7.0,
+       4.0,
+       2.05
+      ],
+      [
+       8.0,
+       4.0,
+       2.05
+      ],
+      [
+       9.0,
+       4.0,
+       2.05
+      ],
+      [
+       10.0,
+       4.0,
+       2.05
+      ],
+      [
+       11.0,
+       4.0,
+       2.05
+      ],
+      [
+       12.0,
+       4.0,
+       2.05
+      ]
+     ]
+    },
+    {
+     "system": "electrical",
+     "lane_id": "lane_mid",
+     "length_m": 17.5,
+     "bends": 3,
+     "penetrations": 1,
+     "status": "pass",
+     "points": [
+      [
+       0.0,
+       6.5,
+       2.28
+      ],
+      [
+       1.0,
+       6.5,
+       2.28
+      ],
+      [
+       2.0,
+       6.5,
+       2.28
+      ],
+      [
+       3.0,
+       6.5,
+       2.28
+      ],
+      [
+       4.0,
+       6.5,
+       2.28
+      ],
+      [
+       4.0,
+       6.0,
+       2.28
+      ],
+      [
+       4.0,
+       5.0,
+       2.28
+      ],
+      [
+       4.0,
+       4.0,
+       2.28
+      ],
+      [
+       5.0,
+       4.0,
+       2.28
+      ],
+      [
+       6.0,
+       4.0,
+       2.28
+      ],
+      [
+       7.0,
+       4.0,
+       2.28
+      ],
+      [
+       8.0,
+       4.0,
+       2.28
+      ],
+      [
+       9.0,
+       4.0,
+       2.28
+      ],
+      [
+       10.0,
+       4.0,
+       2.28
+      ],
+      [
+       11.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       3.0,
+       2.28
+      ],
+      [
+       12.0,
+       2.0,
+       2.28
+      ],
+      [
+       12.0,
+       1.0,
+       2.28
+      ]
+     ]
+    }
+   ],
+   "structural_utilization": 0.582751,
+   "structural_utilization_percent_change": -26.92
+  },
+  {
+   "key": "fabrication",
+   "name": "Fan / Fabrication / Space",
+   "candidate_id": "candidate:034e5075c5cd8d985d6b62af932a6a63b7b95f2f27199bca8d73ab3b36452b50",
+   "status": "pareto",
+   "pareto_member": true,
+   "verification_status": "unknown",
+   "topology_family": "shaft_east|lane_mid|lane_mid|lane_mid|GLT-L|equipment_north|shared",
+   "choice": {
+    "electrical_lane_id": "lane_mid",
+    "equipment_option_id": "equipment_north",
+    "hydronic_lane_id": "lane_mid",
+    "shaft_id": "shaft_east",
+    "shared_rack": true,
+    "structural_catalog_id": "GLT-L",
+    "ventilation_lane_id": "lane_mid"
+   },
+   "metrics": {
+    "annual_distribution_energy": {
+     "baseline": 1530.853553931239,
+     "candidate": 1544.5123826812924,
+     "unit": "kWh",
+     "percent_change": 0.89,
+     "evidence_id": "evidence:a53ba95cb6f92784686c73fcd609d25fd4b849b07ff2fdf9dc5362e8d1f1a034",
+     "model_scope": "conceptual modeled scope"
+    },
+    "fan_energy": {
+     "baseline": 195.29637497491018,
+     "candidate": 165.79331615138076,
+     "unit": "kWh",
+     "percent_change": -15.11,
+     "evidence_id": "evidence:f0517d44de833f2e0bd761af2bfe82fc8c2c3278db70b250df99011d63ca654c",
+     "model_scope": "conceptual modeled scope"
+    },
+    "pump_energy": {
+     "baseline": 224.73495673410653,
+     "candidate": 267.89684430768915,
+     "unit": "kWh",
+     "percent_change": 19.21,
+     "evidence_id": "evidence:a8682075065150cf9f746a86bc51306cd07860acad1e7cf04b9ea305d3e93f48",
+     "model_scope": "conceptual modeled scope"
+    },
+    "feeder_loss_energy": {
+     "baseline": 1110.8222222222223,
+     "candidate": 1110.8222222222223,
+     "unit": "kWh",
+     "percent_change": 0.0,
+     "evidence_id": "evidence:1d99693de0b7bddde808bb13ba0b9bcb6cf0e12ca4e82771a88ea73d586556bb",
+     "model_scope": "conceptual modeled scope"
+    },
+    "modeled_cost": {
+     "baseline": 11346.96,
+     "candidate": 11791.64,
+     "unit": "EUR",
+     "percent_change": 3.92,
+     "evidence_id": "evidence:a41177abef37a33a7621a5f964727a913640d46f40b7c1c6d92058a5dfb2e9e9",
+     "model_scope": "prototype unsupported search proxy"
+    },
+    "modeled_carbon_a1_a3": {
+     "baseline": 777.61,
+     "candidate": 816.62,
+     "unit": "kgCO2e",
+     "percent_change": 5.02,
+     "evidence_id": "evidence:a41177abef37a33a7621a5f964727a913640d46f40b7c1c6d92058a5dfb2e9e9",
+     "model_scope": "prototype unsupported search proxy"
+    },
+    "penetration_count": {
+     "baseline": 2.0,
+     "candidate": 3.0,
+     "unit": "1",
+     "percent_change": 50.0,
+     "evidence_id": "evidence:65866ad4816fe632615153a0d0939c6b9cabf3b1de35ec296ccc607973b022cc",
+     "model_scope": "conceptual modeled scope"
+    },
+    "unique_assembly_families": {
+     "baseline": 5.0,
+     "candidate": 3.0,
+     "unit": "1",
+     "percent_change": -40.0,
+     "evidence_id": "evidence:65866ad4816fe632615153a0d0939c6b9cabf3b1de35ec296ccc607973b022cc",
+     "model_scope": "conceptual modeled scope"
+    },
+    "usable_area": {
+     "baseline": 90.56,
+     "candidate": 91.0,
+     "unit": "m2",
+     "percent_change": 0.49,
+     "evidence_id": "evidence:65866ad4816fe632615153a0d0939c6b9cabf3b1de35ec296ccc607973b022cc",
+     "model_scope": "conceptual modeled scope"
+    },
+    "ventilation_route_length": {
+     "baseline": 17.5,
+     "candidate": 17.5,
+     "unit": "m",
+     "percent_change": 0.0,
+     "evidence_id": "evidence:09202324e156071a189e19b9a8d4d7dba8f92c39b1ddce9d2b2f3501da7fe44d",
+     "model_scope": "conceptual modeled scope"
+    }
+   },
+   "routes": [
+    {
+     "system": "ventilation",
+     "lane_id": "lane_mid",
+     "length_m": 17.5,
+     "bends": 2,
+     "penetrations": 1,
+     "status": "pass",
+     "points": [
+      [
+       0.0,
+       1.5,
+       2.28
+      ],
+      [
+       0.0,
+       2.0,
+       2.28
+      ],
+      [
+       0.0,
+       3.0,
+       2.28
+      ],
+      [
+       0.0,
+       4.0,
+       2.28
+      ],
+      [
+       1.0,
+       4.0,
+       2.28
+      ],
+      [
+       2.0,
+       4.0,
+       2.28
+      ],
+      [
+       3.0,
+       4.0,
+       2.28
+      ],
+      [
+       4.0,
+       4.0,
+       2.28
+      ],
+      [
+       5.0,
+       4.0,
+       2.28
+      ],
+      [
+       6.0,
+       4.0,
+       2.28
+      ],
+      [
+       7.0,
+       4.0,
+       2.28
+      ],
+      [
+       8.0,
+       4.0,
+       2.28
+      ],
+      [
+       9.0,
+       4.0,
+       2.28
+      ],
+      [
+       10.0,
+       4.0,
+       2.28
+      ],
+      [
+       11.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       5.0,
+       2.28
+      ],
+      [
+       12.0,
+       6.0,
+       2.28
+      ],
+      [
+       12.0,
+       7.0,
+       2.28
+      ]
+     ]
+    },
+    {
+     "system": "hydronic",
+     "lane_id": "lane_mid",
+     "length_m": 12.5,
+     "bends": 2,
+     "penetrations": 1,
+     "status": "pass",
+     "points": [
+      [
+       0.0,
+       4.5,
+       2.28
+      ],
+      [
+       1.0,
+       4.5,
+       2.28
+      ],
+      [
+       2.0,
+       4.5,
+       2.28
+      ],
+      [
+       3.0,
+       4.5,
+       2.28
+      ],
+      [
+       4.0,
+       4.5,
+       2.28
+      ],
+      [
+       5.0,
+       4.5,
+       2.28
+      ],
+      [
+       6.0,
+       4.5,
+       2.28
+      ],
+      [
+       7.0,
+       4.5,
+       2.28
+      ],
+      [
+       8.0,
+       4.5,
+       2.28
+      ],
+      [
+       8.0,
+       4.0,
+       2.28
+      ],
+      [
+       9.0,
+       4.0,
+       2.28
+      ],
+      [
+       10.0,
+       4.0,
+       2.28
+      ],
+      [
+       11.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       4.0,
+       2.28
+      ]
+     ]
+    },
+    {
+     "system": "electrical",
+     "lane_id": "lane_mid",
+     "length_m": 18.5,
+     "bends": 2,
+     "penetrations": 1,
+     "status": "pass",
+     "points": [
+      [
+       0.0,
+       7.5,
+       2.28
+      ],
+      [
+       0.0,
+       7.0,
+       2.28
+      ],
+      [
+       0.0,
+       6.0,
+       2.28
+      ],
+      [
+       0.0,
+       5.0,
+       2.28
+      ],
+      [
+       0.0,
+       4.0,
+       2.28
+      ],
+      [
+       1.0,
+       4.0,
+       2.28
+      ],
+      [
+       2.0,
+       4.0,
+       2.28
+      ],
+      [
+       3.0,
+       4.0,
+       2.28
+      ],
+      [
+       4.0,
+       4.0,
+       2.28
+      ],
+      [
+       5.0,
+       4.0,
+       2.28
+      ],
+      [
+       6.0,
+       4.0,
+       2.28
+      ],
+      [
+       7.0,
+       4.0,
+       2.28
+      ],
+      [
+       8.0,
+       4.0,
+       2.28
+      ],
+      [
+       9.0,
+       4.0,
+       2.28
+      ],
+      [
+       10.0,
+       4.0,
+       2.28
+      ],
+      [
+       11.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       3.0,
+       2.28
+      ],
+      [
+       12.0,
+       2.0,
+       2.28
+      ],
+      [
+       12.0,
+       1.0,
+       2.28
+      ]
+     ]
+    }
+   ],
+   "structural_utilization": 0.855798,
+   "structural_utilization_percent_change": 7.32
+  },
+  {
+   "key": "cost_carbon",
+   "name": "Cost / Carbon / Structure",
+   "candidate_id": "candidate:4b68dcc5f8d7401367869251e0eb55475e47577cec36320fac7a40fa17099b5b",
+   "status": "pareto",
+   "pareto_member": true,
+   "verification_status": "unknown",
+   "topology_family": "shaft_east|lane_mid|lane_low|lane_low|GLT-L|equipment_north|separate",
+   "choice": {
+    "electrical_lane_id": "lane_low",
+    "equipment_option_id": "equipment_north",
+    "hydronic_lane_id": "lane_low",
+    "shaft_id": "shaft_east",
+    "shared_rack": false,
+    "structural_catalog_id": "GLT-L",
+    "ventilation_lane_id": "lane_mid"
+   },
+   "metrics": {
+    "annual_distribution_energy": {
+     "baseline": 1530.853553931239,
+     "candidate": 1501.3504951077095,
+     "unit": "kWh",
+     "percent_change": -1.93,
+     "evidence_id": "evidence:47e19eb00c804264fc60b72985dc1dd45a60a92068b3d2d15eda9726804abb6e",
+     "model_scope": "conceptual modeled scope"
+    },
+    "fan_energy": {
+     "baseline": 195.29637497491018,
+     "candidate": 165.79331615138076,
+     "unit": "kWh",
+     "percent_change": -15.11,
+     "evidence_id": "evidence:f0517d44de833f2e0bd761af2bfe82fc8c2c3278db70b250df99011d63ca654c",
+     "model_scope": "conceptual modeled scope"
+    },
+    "pump_energy": {
+     "baseline": 224.73495673410653,
+     "candidate": 224.73495673410653,
+     "unit": "kWh",
+     "percent_change": 0.0,
+     "evidence_id": "evidence:8003477b7da546241eb4ee0db5b68513686b9e76aff52adcfdbc36b440150dad",
+     "model_scope": "conceptual modeled scope"
+    },
+    "feeder_loss_energy": {
+     "baseline": 1110.8222222222223,
+     "candidate": 1110.8222222222223,
+     "unit": "kWh",
+     "percent_change": 0.0,
+     "evidence_id": "evidence:1d99693de0b7bddde808bb13ba0b9bcb6cf0e12ca4e82771a88ea73d586556bb",
+     "model_scope": "conceptual modeled scope"
+    },
+    "modeled_cost": {
+     "baseline": 11346.96,
+     "candidate": 9811.64,
+     "unit": "EUR",
+     "percent_change": -13.53,
+     "evidence_id": "evidence:fffe34b8f001a67a14d74576dfb9a2dea54b3682f52b2b3418f0a84689acf9fe",
+     "model_scope": "prototype unsupported search proxy"
+    },
+    "modeled_carbon_a1_a3": {
+     "baseline": 777.61,
+     "candidate": 746.22,
+     "unit": "kgCO2e",
+     "percent_change": -4.04,
+     "evidence_id": "evidence:fffe34b8f001a67a14d74576dfb9a2dea54b3682f52b2b3418f0a84689acf9fe",
+     "model_scope": "prototype unsupported search proxy"
+    },
+    "penetration_count": {
+     "baseline": 2.0,
+     "candidate": 1.0,
+     "unit": "1",
+     "percent_change": -50.0,
+     "evidence_id": "evidence:18560adf64a86914e838aad21d6938ae89347c346ecd185efa447513d01e0e2f",
+     "model_scope": "conceptual modeled scope"
+    },
+    "unique_assembly_families": {
+     "baseline": 5.0,
+     "candidate": 5.0,
+     "unit": "1",
+     "percent_change": 0.0,
+     "evidence_id": "evidence:18560adf64a86914e838aad21d6938ae89347c346ecd185efa447513d01e0e2f",
+     "model_scope": "conceptual modeled scope"
+    },
+    "usable_area": {
+     "baseline": 90.56,
+     "candidate": 91.0,
+     "unit": "m2",
+     "percent_change": 0.49,
+     "evidence_id": "evidence:18560adf64a86914e838aad21d6938ae89347c346ecd185efa447513d01e0e2f",
+     "model_scope": "conceptual modeled scope"
+    },
+    "ventilation_route_length": {
+     "baseline": 17.5,
+     "candidate": 17.5,
+     "unit": "m",
+     "percent_change": 0.0,
+     "evidence_id": "evidence:a38169237b5755b339066de264123e07171e88cbb60a058a46799198607f9c19",
+     "model_scope": "conceptual modeled scope"
+    }
+   },
+   "routes": [
+    {
+     "system": "ventilation",
+     "lane_id": "lane_mid",
+     "length_m": 17.5,
+     "bends": 2,
+     "penetrations": 1,
+     "status": "pass",
+     "points": [
+      [
+       0.0,
+       1.5,
+       2.28
+      ],
+      [
+       0.0,
+       2.0,
+       2.28
+      ],
+      [
+       0.0,
+       3.0,
+       2.28
+      ],
+      [
+       0.0,
+       4.0,
+       2.28
+      ],
+      [
+       1.0,
+       4.0,
+       2.28
+      ],
+      [
+       2.0,
+       4.0,
+       2.28
+      ],
+      [
+       3.0,
+       4.0,
+       2.28
+      ],
+      [
+       4.0,
+       4.0,
+       2.28
+      ],
+      [
+       5.0,
+       4.0,
+       2.28
+      ],
+      [
+       6.0,
+       4.0,
+       2.28
+      ],
+      [
+       7.0,
+       4.0,
+       2.28
+      ],
+      [
+       8.0,
+       4.0,
+       2.28
+      ],
+      [
+       9.0,
+       4.0,
+       2.28
+      ],
+      [
+       10.0,
+       4.0,
+       2.28
+      ],
+      [
+       11.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       4.0,
+       2.28
+      ],
+      [
+       12.0,
+       5.0,
+       2.28
+      ],
+      [
+       12.0,
+       6.0,
+       2.28
+      ],
+      [
+       12.0,
+       7.0,
+       2.28
+      ]
+     ]
+    },
+    {
+     "system": "hydronic",
+     "lane_id": "lane_low",
+     "length_m": 12.5,
+     "bends": 2,
+     "penetrations": 0,
+     "status": "pass",
+     "points": [
+      [
+       0.0,
+       4.5,
+       2.05
+      ],
+      [
+       1.0,
+       4.5,
+       2.05
+      ],
+      [
+       2.0,
+       4.5,
+       2.05
+      ],
+      [
+       3.0,
+       4.5,
+       2.05
+      ],
+      [
+       4.0,
+       4.5,
+       2.05
+      ],
+      [
+       5.0,
+       4.5,
+       2.05
+      ],
+      [
+       6.0,
+       4.5,
+       2.05
+      ],
+      [
+       7.0,
+       4.5,
+       2.05
+      ],
+      [
+       8.0,
+       4.5,
+       2.05
+      ],
+      [
+       8.0,
+       4.0,
+       2.05
+      ],
+      [
+       9.0,
+       4.0,
+       2.05
+      ],
+      [
+       10.0,
+       4.0,
+       2.05
+      ],
+      [
+       11.0,
+       4.0,
+       2.05
+      ],
+      [
+       12.0,
+       4.0,
+       2.05
+      ]
+     ]
+    },
+    {
+     "system": "electrical",
+     "lane_id": "lane_low",
+     "length_m": 18.5,
+     "bends": 3,
+     "penetrations": 0,
+     "status": "pass",
+     "points": [
+      [
+       0.0,
+       7.5,
+       2.05
+      ],
+      [
+       1.0,
+       7.5,
+       2.05
+      ],
+      [
+       2.0,
+       7.5,
+       2.05
+      ],
+      [
+       3.0,
+       7.5,
+       2.05
+      ],
+      [
+       4.0,
+       7.5,
+       2.05
+      ],
+      [
+       5.0,
+       7.5,
+       2.05
+      ],
+      [
+       6.0,
+       7.5,
+       2.05
+      ],
+      [
+       7.0,
+       7.5,
+       2.05
+      ],
+      [
+       8.0,
+       7.5,
+       2.05
+      ],
+      [
+       8.0,
+       7.0,
+       2.05
+      ],
+      [
+       8.0,
+       6.0,
+       2.05
+      ],
+      [
+       8.0,
+       5.0,
+       2.05
+      ],
+      [
+       8.0,
+       4.0,
+       2.05
+      ],
+      [
+       9.0,
+       4.0,
+       2.05
+      ],
+      [
+       10.0,
+       4.0,
+       2.05
+      ],
+      [
+       11.0,
+       4.0,
+       2.05
+      ],
+      [
+       12.0,
+       4.0,
+       2.05
+      ],
+      [
+       12.0,
+       3.0,
+       2.05
+      ],
+      [
+       12.0,
+       2.0,
+       2.05
+      ],
+      [
+       12.0,
+       1.0,
+       2.05
+      ]
+     ]
+    }
+   ],
+   "structural_utilization": 0.746547,
+   "structural_utilization_percent_change": -6.38
+  }
+ ],
+ "pareto_points": [
+  {
+   "candidate_id": "candidate:034e5075c5cd8d985d6b62af932a6a63b7b95f2f27199bca8d73ab3b36452b50",
+   "status": "pareto",
+   "energy_kwh": 1544.5123826812924,
+   "cost_eur": 11791.64,
+   "carbon_kg": 816.62,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 3.0
+  },
+  {
+   "candidate_id": "candidate:03c929d8c0cea1e78eb6ecb9cff57c91def2e4452947b28cdcd3ea15ccd40844",
+   "status": "verification_failed",
+   "energy_kwh": 1574.0154415048216,
+   "cost_eur": 10334.96,
+   "carbon_kg": 759.13,
+   "usable_m2": 91.0,
+   "fan_kwh": 195.29637497491018,
+   "penetrations": 2.0
+  },
+  {
+   "candidate_id": "candidate:07c84dfcd1a3a1b4a53cf99b066b9015e05409d2090779285dfdd3b3d93481f9",
+   "status": "pareto",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 9982.248,
+   "carbon_kg": 763.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:092ae3d079c7cb9d3e9934946b5900fae1a048e816589910d99b12294839d66c",
+   "status": "pareto",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 9982.248,
+   "carbon_kg": 763.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:12ce89ce8fba035b73db5f1d1d928c623af0a365975012ced8dab44a6987572c",
+   "status": "verification_failed",
+   "energy_kwh": 1544.5123826812924,
+   "cost_eur": 10651.64,
+   "carbon_kg": 750.62,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 3.0
+  },
+  {
+   "candidate_id": "candidate:1b7932ea087fb2fccec77b075ac2aa409eab44bf09e7109459eb0cf17d6b0157",
+   "status": "verification_failed",
+   "energy_kwh": 1487.8726413446577,
+   "cost_eur": 10822.248,
+   "carbon_kg": 768.044,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 3.0
+  },
+  {
+   "candidate_id": "candidate:2b581c0b70220c11dd172e1b1dc3425576a8d3403af157d537e76abad6eb1969",
+   "status": "verification_failed",
+   "energy_kwh": 1574.0154415048216,
+   "cost_eur": 10334.96,
+   "carbon_kg": 759.13,
+   "usable_m2": 91.0,
+   "fan_kwh": 195.29637497491018,
+   "penetrations": 2.0
+  },
+  {
+   "candidate_id": "candidate:34c5b861e0d26a43c401899b2060925673651dfcc06533796b5ccffa539adad5",
+   "status": "verification_failed",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 10994.248,
+   "carbon_kg": 782.124,
+   "usable_m2": 90.56,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:3539457a0d1f56ed1869461307c58471a93a6d6199ce279d771dfa905be5ec65",
+   "status": "promoted",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 10362.248,
+   "carbon_kg": 785.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:49c49e8b5c32828a6d04b3683b80e9de97e2002d53ef8d0583a2eb4e6bb63648",
+   "status": "pareto",
+   "energy_kwh": 1487.8726413446577,
+   "cost_eur": 12594.248,
+   "carbon_kg": 830.524,
+   "usable_m2": 90.56,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 3.0
+  },
+  {
+   "candidate_id": "candidate:4b68dcc5f8d7401367869251e0eb55475e47577cec36320fac7a40fa17099b5b",
+   "status": "pareto",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 9811.64,
+   "carbon_kg": 746.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:53c3545115aa04255411d9255bd92f4ff62b4feefcb58dd8d5aeb29241ef2139",
+   "status": "promoted",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 10362.248,
+   "carbon_kg": 785.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:5d4ebfa2c5a4a9085af0e680635e7cbf25e3aebf145b2d502bb17cbcbb59fca6",
+   "status": "verification_failed",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 10994.248,
+   "carbon_kg": 782.124,
+   "usable_m2": 90.56,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:6647e0f397f7ecf9844643a1ad48fc28e80bb5e676620a9c40ce45843c1b453f",
+   "status": "pareto",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 9811.64,
+   "carbon_kg": 746.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:67ad983e14d07e570e4f0c3e2260ffc1418e13eb07be071705c08a0eb18810ec",
+   "status": "pareto",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 9982.248,
+   "carbon_kg": 763.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:6b5dba929c1a3e1019a5f5be1ea2cea253b79ae50b8b2cdd1e72f48038cdd45f",
+   "status": "verification_failed",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 10823.64,
+   "carbon_kg": 764.7,
+   "usable_m2": 90.56,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:73049d92095c454718556675926799254ac8ff8982f65078316127848d80df42",
+   "status": "pareto",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 9982.248,
+   "carbon_kg": 763.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:74acad9229f296a685c1f26f779958585ad284252099c2fb7d9dfe9efd70ecf3",
+   "status": "promoted",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 10191.64,
+   "carbon_kg": 768.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:7508d23ffeb6888e52c87ffc3e3b15cae4a771a9f522518d55179b70782d5e09",
+   "status": "pareto",
+   "energy_kwh": 1574.0154415048216,
+   "cost_eur": 11514.96,
+   "carbon_kg": 805.33,
+   "usable_m2": 91.0,
+   "fan_kwh": 195.29637497491018,
+   "penetrations": 3.0
+  },
+  {
+   "candidate_id": "candidate:79b72f50a4ca54db81455a8511358c0b81e1329806cb0b1519166812ccf1ca3b",
+   "status": "promoted",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 10191.64,
+   "carbon_kg": 768.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:8f565fa89599630c693352bf7dca2f3ba3450c33d3f115f370b1f20be93a45eb",
+   "status": "verification_failed",
+   "energy_kwh": 1487.8726413446577,
+   "cost_eur": 10822.248,
+   "carbon_kg": 768.044,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 3.0
+  },
+  {
+   "candidate_id": "candidate:938bccdd7a3761b58c9df8d0bc3e4bc4e160de9d0c7a7024ee1ad96400196e5c",
+   "status": "pareto",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 9982.248,
+   "carbon_kg": 763.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:94c4358a32274852123e2b698fdf56291b0d8299ffe20538db578a0eb34a643b",
+   "status": "pareto",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 9982.248,
+   "carbon_kg": 763.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:a4caff75889b19f800aec9c993b92103689f3d7911929a13d8dfb8294e95b702",
+   "status": "promoted",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 10191.64,
+   "carbon_kg": 768.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:a842ac72600e469f7d7c04f3c130ce293b2419b432774f93c967037c9b0d9554",
+   "status": "promoted",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 10362.248,
+   "carbon_kg": 785.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:b040678d0ca94f5f7bb941c92cd6f6505dea31ec3119c1344d40abb602eb1d25",
+   "status": "pareto",
+   "energy_kwh": 1517.375700168187,
+   "cost_eur": 11691.472,
+   "carbon_kg": 823.366,
+   "usable_m2": 91.0,
+   "fan_kwh": 198.70107808272016,
+   "penetrations": 3.0
+  },
+  {
+   "candidate_id": "candidate:c2a9863b665f7bc3b289a481c15ab7db51297fae79d2b32139390bb5cee8f1e7",
+   "status": "promoted",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 10362.248,
+   "carbon_kg": 785.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:c3545e829bd085be31acea9f38bb7e51a72a04a2e071af4c707eea2068c9afe1",
+   "status": "promoted",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 10191.64,
+   "carbon_kg": 768.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:c88932181659272623fd5e16fa7f2e719c2d5c2fbd1229f5c9a22d24649a8680",
+   "status": "verification_failed",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 10994.248,
+   "carbon_kg": 782.124,
+   "usable_m2": 90.56,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:d81383af3046990b409739d05ff3d05cbed6e61eb2be8e345cdcd0ce9b854c06",
+   "status": "pareto",
+   "energy_kwh": 1487.8726413446577,
+   "cost_eur": 11962.248,
+   "carbon_kg": 834.044,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 3.0
+  },
+  {
+   "candidate_id": "candidate:d8696ceda215bf5c7ba6a8d77b2b3f0a079ab8e95af20261cca09ff1215688d8",
+   "status": "pareto",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 9982.248,
+   "carbon_kg": 763.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:da488b6c80797f4dfdf2b80e933bcdb3fd8e7261496b5d7dc716c8a070a9ad45",
+   "status": "pareto",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 9811.64,
+   "carbon_kg": 746.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:e06b2dc916ab908c36d791d3466f7696d3bb898ca5d749b9b5d20a54337ca817",
+   "status": "promoted",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 10191.64,
+   "carbon_kg": 768.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:ed2793b9ebe2db1b44ce3da6ef6d453689348e1a66c3926ed830c0ce914ee2ad",
+   "status": "pareto",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 9811.64,
+   "carbon_kg": 746.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:f3a8c0cef030b2f5301e9f2f22acca1a0b9d21e914e12806840541716e43c419",
+   "status": "pareto",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 9811.64,
+   "carbon_kg": 746.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:f6a4981a6ec9b44215c927212b9d6e4b268716578a8f968f42e472eb8b0e5ee0",
+   "status": "pareto",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 9811.64,
+   "carbon_kg": 746.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:f82920ae8cfe57c099755d7f33221118b769aef3b8cd99c39074124318fceb74",
+   "status": "verification_failed",
+   "energy_kwh": 1544.5123826812924,
+   "cost_eur": 10651.64,
+   "carbon_kg": 750.62,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 3.0
+  },
+  {
+   "candidate_id": "candidate:fbab87afc65cc83ef03a39563aa2537be70c08223a5a262529c1734f2eeeff5e",
+   "status": "pareto",
+   "energy_kwh": 1501.3504951077095,
+   "cost_eur": 9811.64,
+   "carbon_kg": 746.22,
+   "usable_m2": 91.0,
+   "fan_kwh": 165.79331615138076,
+   "penetrations": 1.0
+  },
+  {
+   "candidate_id": "candidate:fc27ba25b8f5ab5f9453d8005253b0649a124ceb20f91413d96546208bb6d5d2",
+   "status": "promoted",
+   "energy_kwh": 1444.7107537710751,
+   "cost_eur": 10362.248,
+   "carbon_kg": 785.644,
+   "usable_m2": 91.0,
+   "fan_kwh": 169.19801925919077,
+   "penetrations": 1.0
+  }
+ ]
+}

@@ -277,6 +277,90 @@ def report(
 
 
 @app.command()
+def site(
+    address: str = typer.Option(..., help="Street address to geocode (OpenStreetMap Nominatim)"),
+    parcel_geojson: Path | None = typer.Option(
+        None, help="Authoritative parcel polygon (GeoJSON, WGS84); otherwise a lot is assumed"
+    ),
+    lot_frontage: float = typer.Option(40.0, help="Assumed lot frontage in meters"),
+    lot_depth: float = typer.Option(32.0, help="Assumed lot depth in meters"),
+    front_setback: float = typer.Option(5.0),
+    side_setback: float = typer.Option(3.0),
+    rear_setback: float = typer.Option(5.0),
+    max_height: float = typer.Option(24.0, help="Declared height limit in meters"),
+    max_far: float = typer.Option(3.0, help="Declared floor-area ratio limit"),
+    max_coverage: float = typer.Option(0.6, help="Declared maximum site coverage (0-1)"),
+    seed: int = typer.Option(20260816),
+    topology_budget: int = typer.Option(32, help="Service topologies evaluated per massing"),
+    output_root: Path = typer.Option(ROOT / "artifacts" / "site"),
+) -> None:
+    """Generate and evaluate building massings for a located parcel (unqualified prototype)."""
+    from concordia.site.geodata import fetch_site_context, geocode_address
+    from concordia.site.massing import generate_massings
+    from concordia.site.parcel import load_parcel_geojson, synthesize_parcel
+    from concordia.site.report import SiteRunBundle, bundle_run_id, now_iso, write_bundle
+    from concordia.site.services import evaluate_building, pareto_front, select_hero
+    from concordia.site.zoning import ZoningRules, buildable_envelope
+
+    started = time.perf_counter()
+    cache_root = ROOT / "data" / "derived" / "site_context"
+    geocode = geocode_address(address, cache_root)
+    context = fetch_site_context(geocode, cache_root)
+    if parcel_geojson is not None:
+        parcel = load_parcel_geojson(parcel_geojson, context)
+    else:
+        parcel = synthesize_parcel(context, frontage_m=lot_frontage, depth_m=lot_depth)
+    rules = ZoningRules(
+        front_setback_m=front_setback,
+        side_setback_m=side_setback,
+        rear_setback_m=rear_setback,
+        max_height_m=max_height,
+        max_far=max_far,
+        max_coverage=max_coverage,
+    )
+    envelope = buildable_envelope(parcel, rules)
+    massings = generate_massings(parcel, envelope, rules)
+    if not massings:
+        typer.echo(json.dumps({"status": "fail", "reason": "no_massing_fits_envelope"}))
+        raise typer.Exit(2)
+    buildings = tuple(
+        evaluate_building(massing, parcel, rules, seed=seed, topology_budget=topology_budget)
+        for massing in massings
+    )
+    front = pareto_front(buildings)
+    hero = select_hero(buildings, front)
+    bundle = SiteRunBundle(
+        run_id=bundle_run_id(address, seed),
+        seed=seed,
+        address=address,
+        created_at=now_iso(),
+        wall_time_s=round(time.perf_counter() - started, 3),
+        context=context,
+        parcel=parcel,
+        rules=rules,
+        envelope=envelope,
+        buildings=buildings,
+        pareto_ids=front,
+        hero_id=hero.candidate_id if hero else None,
+    )
+    out_dir = write_bundle(bundle, output_root)
+    _print(
+        {
+            "status": "pass",
+            "run_id": bundle.run_id,
+            "address": geocode.display_name,
+            "parcel_provenance": parcel.provenance,
+            "massings": len(buildings),
+            "feasible": sum(1 for item in buildings if item.feasible),
+            "pareto": len(front),
+            "hero": hero.massing.name if hero else None,
+            "report": str(out_dir / "report.html"),
+            "wall_time_s": bundle.wall_time_s,
+        }
+    )
+
+
+@app.command()
 def demo(
     run: str = typer.Option(...),
     host: str = typer.Option("127.0.0.1"),

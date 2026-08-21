@@ -68,6 +68,10 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["typer.Option", "typer.Argument"]
 
+[tool.ruff.lint.per-file-ignores]
+# HTML/CSS template literals; wrapping them would hurt readability.
+"src/concordia/site/report.py" = ["E501"]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true

@@ -2,7 +2,12 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  fullyParallel: true,
+  // The investor experience renders the real 11 MB federation GLB plus a
+  // second Three.js route scene. Running multiple copies in parallel can
+  // exhaust the headless runner's WebGL process and close the browser session.
+  // Keep local execution flexible, but serialize the real 3D tests in CI.
+  fullyParallel: !process.env.CI,
+  workers: process.env.CI ? 1 : undefined,
   forbidOnly: true,
   retries: 0,
   reporter: "list",
@@ -17,5 +22,15 @@ export default defineConfig({
     reuseExistingServer: true,
     timeout: 120_000,
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        // PLAYWRIGHT_CHANNEL=chrome runs against installed Google Chrome when
+        // the bundled Chromium download is unavailable (e.g. low disk space).
+        ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}),
+      },
+    },
+  ],
 });
