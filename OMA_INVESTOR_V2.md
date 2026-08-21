@@ -9,14 +9,53 @@ The branch bootstrap deliberately uses the exact reference commit whose parent i
 
 The source building, sealed run, 3D federation GLB, route geometry, Pareto points, candidate analyses, and evidence remain those already stored in `DaviBaum/Concordia-Lite`. The investor overlay changes presentation, candidate framing, the approved public results summary, and the pitch—not the underlying raw engineering artifacts.
 
-## What the automated branch workflow does
+## Materialized investor experience
 
-1. Fetches and applies the pinned Oma reference commit without trusting a moving branch.
-2. Decodes the versioned, text-only investor overlay stored under `scripts/oma_overlay/`.
-3. Rebuilds the static investor JSON and 3D asset from this repository’s sealed run.
-4. Re-validates every public result against the full stored candidate archive.
-5. Runs frontend unit tests and a production build.
-6. Commits the fully materialized result back to `oma-investor-v2`.
+The branch now contains the actual investor application, not merely a design specification or mockup:
+
+- the real stored federation GLB with exterior, X-ray, systems, and section modes;
+- stored baseline and candidate route geometry with a smooth before/after transition;
+- the complete 39-member Pareto visualization;
+- the stronger Oma category pitch and closed-loop moat;
+- presenter mode, investor script, Q&A, claims ledger, and meeting runbook;
+- the original technical evidence instrument at `#instrument`.
+
+## Validated public results
+
+The v2 exporter read the complete sealed run and validated the public results before emitting the frontend data pack. The generated pack records the exact winning candidate, raw baseline and candidate values, model scope, candidate status, and Pareto membership for every headline.
+
+Validated conservative public claims include:
+
+- 704 configurations searched;
+- 608 feasible designs;
+- 96 infeasible designs rejected;
+- 52 broken states automatically repaired;
+- 39 Pareto-optimal alternatives;
+- approximately 6.4 minutes recorded wall time;
+- up to 5.6% lower modeled distribution energy;
+- up to 15.1% lower modeled fan energy;
+- up to 5.4% lower modeled feeder losses;
+- 50% fewer structural penetrations;
+- 40% fewer service-rack / assembly variants;
+- 0.44 m² of modeled usable area recovered;
+- approximately 6.4% lower conceptual structural utilization;
+- up to approximately 8.9% lower modeled cost proxy;
+- up to approximately 3.5% lower embodied-carbon proxy.
+
+Different candidates won different objectives. The application never combines those results into a fictional super-candidate.
+
+## Automated validation
+
+The materialization workflow successfully:
+
+1. applied the pinned Oma reference layer;
+2. applied the investor v2 overlay;
+3. rebuilt the JSON evidence pack and public GLB from this repository’s sealed run;
+4. replayed the fail-closed result checks;
+5. ran all frontend unit tests;
+6. built the production Vite application;
+7. uploaded the validated production build as a workflow artifact;
+8. committed the fully materialized, deterministically formatted output to this branch.
 
 ## Local use
 
@@ -37,4 +76,4 @@ Open:
 
 ## Claim discipline
 
-The page is intentionally bold about the category and planned architecture. Achieved prototype results remain labeled modeled, conceptual, or proxy. Different candidates won different objectives; no fictional “super-candidate” is created. The exporter fails closed when the sealed candidate archive no longer supports an approved public number.
+The page is intentionally bold about the category and planned architecture. Achieved prototype results remain labeled modeled, conceptual, or proxy. The exporter fails closed when the sealed candidate archive no longer supports an approved public number.
