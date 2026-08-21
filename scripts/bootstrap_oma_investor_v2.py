@@ -26,6 +26,13 @@ from pathlib import Path
 
 REFERENCE_REPO = "https://github.com/michaelbaum12/Oma.git"
 REFERENCE_COMMIT = "a3831ef3d10ac67663528281dadf6ea7a4eb2692"
+OVERLAY_PARTS = (
+    "part01.b64",
+    "part02.b64",
+    "part03a.b64",
+    "part03b.b64",
+    "part04.b64",
+)
 
 
 def run(*args: str, cwd: Path) -> None:
@@ -50,9 +57,10 @@ def ensure_reference_patch(root: Path, commit: str) -> None:
 
 def read_overlay_payload(root: Path) -> bytes:
     chunk_dir = root / "scripts" / "oma_overlay"
-    parts = sorted(chunk_dir.glob("chunk*.b64"))
-    if not parts:
-        raise RuntimeError(f"no chunk*.b64 overlay chunks found in {chunk_dir}")
+    parts = [chunk_dir / name for name in OVERLAY_PARTS]
+    missing = [part.name for part in parts if not part.is_file()]
+    if missing:
+        raise RuntimeError(f"missing overlay parts in {chunk_dir}: {', '.join(missing)}")
     encoded = "".join(part.read_text(encoding="ascii").strip() for part in parts)
     try:
         return base64.b64decode(encoded.encode("ascii"), validate=True)
