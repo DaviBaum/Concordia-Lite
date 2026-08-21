@@ -8,6 +8,9 @@ on:
       - "scripts/oma_overlay/**"
       - "scripts/bootstrap_oma_investor_v2.py"
       - ".github/workflows/oma-investor-v2.yml"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -21,10 +24,11 @@ jobs:
   materialize-and-validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out full branch history
+      - name: Check out the actual feature branch with full history
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
 
       - name: Configure commit identity
         run: |
@@ -58,7 +62,17 @@ jobs:
       - name: Build production frontend
         run: npm --prefix frontend run build
 
+      - name: Upload the validated production build
+        uses: actions/upload-artifact@v4
+        with:
+          name: oma-investor-v2-production-build
+          path: frontend/dist
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Commit the materialized investor code and generated evidence pack
+        env:
+          TARGET_BRANCH: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
         run: |
           git add -A
           if git diff --cached --quiet; then
@@ -66,4 +80,4 @@ jobs:
             exit 0
           fi
           git commit -m "Materialize Oma investor v2 [oma-generated]"
-          git push origin HEAD:${GITHUB_REF_NAME}
+          git push origin HEAD:${TARGET_BRANCH}
