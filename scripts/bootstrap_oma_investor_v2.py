@@ -144,11 +144,7 @@ def apply_audited_compatibility_patches(root: Path) -> None:
         text = _replace_or_verify(
             text,
             f'        "candidate_id": "{candidate_id}",\n',
-            (
-                '        "candidate_id": (\n'
-                f'            "{candidate_id}"\n'
-                "        ),\n"
-            ),
+            (f'        "candidate_id": (\n            "{candidate_id}"\n        ),\n'),
             f"wrapped candidate ID {candidate_id[10:22]}",
         )
 

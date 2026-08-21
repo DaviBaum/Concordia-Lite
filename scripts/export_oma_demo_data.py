@@ -17,9 +17,10 @@ import argparse
 import hashlib
 import json
 import shutil
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RUN = "run_c0f34268ae529f0c"
@@ -27,17 +28,23 @@ DEFAULT_RUN = "run_c0f34268ae529f0c"
 FEATURED = [
     {
         "key": "energy",
-        "candidate_id": "candidate:02498867987ac22e3999c62b59b3a6c61631e15c1c501e7ea89f5a6c9808f8f8",
+        "candidate_id": (
+            "candidate:02498867987ac22e3999c62b59b3a6c61631e15c1c501e7ea89f5a6c9808f8f8"
+        ),
         "name": "Energy / Distribution",
     },
     {
         "key": "fabrication",
-        "candidate_id": "candidate:034e5075c5cd8d985d6b62af932a6a63b7b95f2f27199bca8d73ab3b36452b50",
+        "candidate_id": (
+            "candidate:034e5075c5cd8d985d6b62af932a6a63b7b95f2f27199bca8d73ab3b36452b50"
+        ),
         "name": "Fan / Fabrication / Space",
     },
     {
         "key": "cost_carbon",
-        "candidate_id": "candidate:4b68dcc5f8d7401367869251e0eb55475e47577cec36320fac7a40fa17099b5b",
+        "candidate_id": (
+            "candidate:4b68dcc5f8d7401367869251e0eb55475e47577cec36320fac7a40fa17099b5b"
+        ),
         "name": "Cost / Carbon / Structure",
     },
 ]
