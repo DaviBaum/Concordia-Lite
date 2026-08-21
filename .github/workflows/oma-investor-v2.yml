@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: oma-investor-v2-${{ github.ref }}
+  group: oma-investor-v2-${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -53,6 +53,11 @@ jobs:
       - name: Rebuild sealed investor data and 3D assets from this repository
         run: python scripts/export_oma_demo_data.py
 
+      - name: Format generated Python deterministically
+        run: |
+          python -m pip install --disable-pip-version-check ruff==0.16.3
+          ruff format scripts/export_oma_demo_data.py scripts/bootstrap_oma_investor_v2.py
+
       - name: Install frontend dependencies
         run: npm --prefix frontend ci
 
@@ -80,4 +85,5 @@ jobs:
             exit 0
           fi
           git commit -m "Materialize Oma investor v2 [oma-generated]"
-          git push origin HEAD:${TARGET_BRANCH}
+          git pull --rebase origin "${TARGET_BRANCH}"
+          git push origin HEAD:"${TARGET_BRANCH}"
