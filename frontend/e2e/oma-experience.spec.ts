@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 test("Oma page leads with the category, proof, and correct results", async ({ page }) => {
+  // This assertion path intentionally renders the real 11 MB federation model,
+  // the live route-comparison scene, and all 39 Pareto points. Headless CI is
+  // materially slower than a presentation laptop, so preserve the real 3D test
+  // while giving it enough time rather than replacing the model with a mock.
+  test.setTimeout(90_000);
   await page.goto("/");
   await expect(page.getByText("Architecture has no compiler.", { exact: true })).toBeVisible();
   await expect(page.getByText("Oma is building it.", { exact: true })).toBeVisible();
